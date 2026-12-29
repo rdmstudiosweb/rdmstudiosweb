@@ -265,18 +265,18 @@ main:focus{outline:none}
 /* Proyectos */
 .proyectos{padding:var(--sec) var(--margen)}
 .galeria{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(.7rem,1vw,1.1rem)}
-.proy{position:relative;padding:10px 10px 1rem;border-radius:18px;background:var(--niebla);transition:background-color .35s,translate .5s var(--sale)}
+.proy{position:relative;padding:10px 10px 1rem;border-radius:18px;background:var(--niebla);transition:background-color .2s}
 .marco{position:relative;aspect-ratio:16/10;border-radius:11px;overflow:hidden;background:var(--fondo)}
 .marco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 .proy h3{margin-top:.75rem;padding:0 .3rem;font-size:clamp(1.05rem,1.2vw,1.35rem);font-weight:700;letter-spacing:-.02em;line-height:1.15}
 .sector{padding:.2rem .3rem 0;font-size:1rem;line-height:1.3;color:var(--gris)}
 /* Se ve la web antigua; al pasar por encima, la nueva la cubre de izquierda a derecha */
-.mini{clip-path:inset(0 100% 0 0);transition:clip-path .75s var(--ida)}
-.marco::after{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;margin-left:-3px;background:var(--azul);transition:left .75s var(--ida)}
-.cambia .mini{clip-path:inset(0);transition-delay:.7s}.cambia .marco::after{left:calc(100% + 3px);transition-delay:.7s}
+.mini{clip-path:inset(0 100% 0 0);transition:clip-path .2s ease-out}
+.marco::after{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;margin-left:-3px;background:var(--azul);opacity:0}
+.cambia .mini{clip-path:inset(0);transition:clip-path .7s .6s var(--sale)}.cambia .marco::after{left:calc(100% + 3px);opacity:1;transition:left .7s .6s var(--sale)}
 .sin-raton{display:none}
 @media(hover:none){.con-raton{display:none}.sin-raton{display:inline}html:not(.js) .mini{clip-path:none}}
-@media(hover:hover){.proy:hover{background:#D0D3FA;translate:0 -6px}.proy:hover .mini{clip-path:inset(0)}.proy:hover .marco::after{left:calc(100% + 3px)}}
+@media(hover:hover){.proy:hover{background:#D0D3FA}.proy:hover .mini{clip-path:inset(0);transition:clip-path .5s var(--sale)}.proy:hover .marco::after{left:calc(100% + 3px);opacity:1;transition:left .5s var(--sale)}}
 .siguiente{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;margin-top:.4rem;padding:1.1rem 1.5rem;border-radius:18px;border:2px solid var(--tinta);text-decoration:none;font-size:clamp(1.3rem,2vw,2.1rem);font-weight:300;line-height:1.1;letter-spacing:-.03em;overflow:hidden;isolation:isolate;transition:color .3s}
 .siguiente .punto{flex:none;width:.8em;height:.8em;transition:scale .9s var(--sale);position:relative;z-index:-1}
 @media(hover:hover){.siguiente:hover{color:var(--crema)}.siguiente:hover .punto{scale:130}}
