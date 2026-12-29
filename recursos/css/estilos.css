@@ -283,6 +283,7 @@ main:focus{outline:none}
 
 /* Dudas */
 .dudas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:2rem clamp(2rem,6vw,7rem);padding:0 var(--margen) var(--sec)}
+.simbolos{display:block;width:min(100%,460px);aspect-ratio:2/1;margin-top:clamp(1.5rem,3vw,3rem)}.simbolos[hidden]{display:none}
 .dudas details{border-bottom:2px solid var(--tinta);interpolate-size:allow-keywords}
 .dudas summary{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:1.35rem 0;font-size:clamp(1.2rem,1.75vw,1.75rem);font-weight:600;letter-spacing:-.02em;line-height:1.2;cursor:pointer;list-style:none}
 .dudas summary::-webkit-details-marker{display:none}
@@ -353,6 +354,7 @@ main:focus{outline:none}
   .grande{font-size:4.6rem}
 }
 @media(max-width:700px){
+  .simbolos{width:min(72%,280px);margin-top:1.2rem}
   .solo-movil{display:inline}
   .hero{--t:clamp(2.1rem,min(14.9vw,8svh),6.6rem)}.titular{line-height:.95}
   .hero-abajo{--s:min(56vw,calc(100svh - var(--cab) - var(--t)*3.8 - 22rem));gap:.9rem .8rem}.piezas{--c:min(28px,calc((100vw - var(--margen)*2 - var(--s) - 1rem)/6))}
