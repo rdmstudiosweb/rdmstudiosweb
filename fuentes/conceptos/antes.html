@@ -1,0 +1,26 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Versión antigua inventada</title>
+<!-- Webs antiguas inventadas para los conceptos: antes.html#pan, #auto, #flor. En móvil no se adaptan, a propósito. -->
+<style>*{box-sizing:border-box}body{margin:0;min-width:1000px}table{border-collapse:separate}
+.pan{background:#d8c49a repeating-linear-gradient(45deg,#cdb685 0 6px,#d8c49a 6px 14px);font:17px "Comic Sans MS";color:#5a2d00}
+.auto{background:linear-gradient(#003399,#99ccff);font:15px Verdana;color:#000066}
+.flor{background:#ffccee radial-gradient(#ff99cc 3px,transparent 4px) 0 0/26px 26px;font:18px "Times New Roman";color:#800040}
+
+.taller{background:#666 repeating-linear-gradient(90deg,#555 0 2px,#777 2px 4px);font:700 15px Arial;color:#222}.taller .t{background:linear-gradient(#ffcc00,#ff3300);font-family:Impact;font-weight:400}
+.resto{background:#660000 repeating-conic-gradient(#770000 0 25%,#550000 0 50%) 0 0/40px 40px;font:17px Georgia;color:#330000}.resto .t{background:linear-gradient(90deg,#330000,#cc9900,#330000);font-family:Georgia;font-style:italic}
+.clin{background:#ccffff linear-gradient(90deg,#99cccc 1px,transparent 1px) 0 0/20px 20px;font:15px Tahoma;color:#006666}.clin .t{background:linear-gradient(#66cccc,#006699);font-family:Tahoma}
+.x{width:960px;margin:20px auto;background:#fff;border:4px ridge #999;padding:14px}.t{text-align:center;padding:14px;color:#fff;text-shadow:3px 3px 2px #000;font-size:50px;font-weight:700;border:4px outset #ccc}
+.pan .t{background:linear-gradient(#e0a050,#7a3a00)}.auto .t{background:linear-gradient(90deg,#cc0000,#ffcc00)}.flor .t{background:linear-gradient(#ff66aa,#990055);font-family:"Monotype Corsiva","Times New Roman";font-style:italic}
+.q{background:#ffff99;border:1px solid #000;margin:10px 0;padding:5px;color:#c00;font-weight:700;white-space:nowrap;overflow:hidden}
+.m td{border:3px outset #ddd;background:#ccc;padding:7px 0;text-align:center;color:#00c;text-decoration:underline;width:190px;font-weight:700}
+.i{background:#e8e8e8;border:2px inset #aaa;height:190px;display:grid;place-items:center;color:#888;font:14px Arial}.c{font:700 22px "Courier New";background:#000;color:#0f0;padding:3px 9px;letter-spacing:5px}
+h2{color:#c00;text-decoration:underline;margin:12px 0}hr{border:3px groove #ccc}.k{background:repeating-linear-gradient(45deg,#000 0 18px,#fc0 18px 36px);padding:9px;text-align:center}.k b{background:#fff;padding:3px 12px;color:#000}</style>
+<body><script>
+const D={pan:['Panadería Pan de Abril','Fabricamos pan, bollería, empanadas, tartas y mucho más!!!','Nuestros productos'],auto:['AUTOESCUELA VÍA LIBRE','Matrícula abierta!!! Pregunte en secretaría. Permisos A, B, C y D','Permisos de conducir'],flor:['Floristería Tallo','Ramos, centros, coronas, plantas, bodas y comuniones. Llámenos!!!','Nuestros ramos'],taller:['TALLER MECÁNICO BIELA','Mecánica, chapa, pintura, neumáticos y electricidad del automóvil!!!','Nuestros servicios'],resto:['Restaurante Casa Lumbre','Bodas, bautizos, comuniones y banquetes. Menú diario. Reservas por teléfono!!!','Nuestra carta'],clin:['Clínica Dental Muela','Implantes, ortodoncia, prótesis y empastes. Primera visita gratuita!!!','Tratamientos']};
+const k=location.hash.slice(1)||'pan',d=D[k];document.body.className=k;
+document.body.innerHTML=`<div class="x"><div class="t">${d[0]}</div><div class="q">*** BIENVENIDOS A NUESTRA PÁGINA WEB *** ${d[1]} ***</div>
+<table class="m" width="100%"><tr><td>Inicio<td>Quienes somos<td>Servicios<td>Galería de fotos<td>Libro de visitas</table>
+<table width="100%" cellpadding="8"><tr valign="top"><td width="250"><h2>Noticias</h2>Hemos actualizado nuestra web con nuevas fotos.<br><br><i>12/03/2009</i><hr>Cerrado por vacaciones del 1 al 31 de agosto.<br><br><i>28/07/2008</i><hr><b>Visitas:</b><br><span class="c">0004172</span><br><br>Web optimizada para 800 x 600
+<td><h2>${d[2]}</h2>Somos una empresa con gran experiencia en el sector que ofrece a sus clientes la mejor calidad y el mejor servicio. Pinche en las fotos para ampliar la imagen.<br><br>
+<table width="100%"><tr><td><div class="i">foto1.jpg</div><td><div class="i">foto2.jpg</div></table><div class="k"><b>PÁGINA EN CONSTRUCCIÓN</b></div><br><table width="100%"><tr><td><div class="i">foto3.jpg</div><td><div class="i">foto4.jpg</div></table></table>
+<hr><center>Todos los derechos reservados. Mejor visto con Internet Explorer 6</center></div>`;
+</script></body></html>

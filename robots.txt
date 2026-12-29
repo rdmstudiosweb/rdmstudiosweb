@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /fuentes/
+
+Sitemap: https://rdm.studio/sitemap.xml
