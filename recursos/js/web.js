@@ -387,6 +387,8 @@
   // «olvidada» falla al llegar y de vez en cuando mientras se ve
   const olvidada = $$('#t-proceso .palabra > span').find(p => p.textContent === 'olvidada');
   if (olvidada) glitchTitular($('#t-proceso'), [olvidada], 2.6);
+  // «Tres personas…»: recorre el titular entero, palabra a palabra
+  glitchTitular($('.quienes-texto .t2'), $$('.quienes-texto .palabra > span'), 3.8);
   const alcala = $$('#t-alcala .palabra > span').find(p => p.textContent === 'Alcalá.');
   if (alcala) glitchTitular($('#t-alcala'), [alcala], 2.2);
   // En los ejemplos el fallo recorre el titular entero, palabra a palabra
