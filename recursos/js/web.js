@@ -326,6 +326,14 @@
       aviso.scrollIntoView({ block: 'nearest', behavior: quieto ? 'auto' : 'smooth' });
     };
 
+    // Contra el spam: tiempo mínimo para rellenarlo, límite por navegador y expresiones bloqueadas
+    const F = C.formulario || {}, HORA = 36e5, MINIMO = 3000;
+    let empezado = 0;
+    ['focusin', 'input'].forEach(n => form.addEventListener(n, () => { empezado = empezado || Date.now(); }));
+    const recientes = () => { try { return JSON.parse(localStorage.getItem('rdm-envios') || '[]').filter(t => Date.now() - t < HORA); } catch { return []; } };
+    const apuntar = () => { try { localStorage.setItem('rdm-envios', JSON.stringify([...recientes(), Date.now()])); } catch { /* sin almacenamiento no hay límite */ } };
+    const llevaSpam = () => { const t = [valor('nombre'), valor('negocio'), valor('mensaje')].join(' ').toLowerCase(); return (F.bloqueadas || []).some(p => t.includes(p.toLowerCase())); };
+
     let enviando = false;
     form.addEventListener('submit', async e => {
       e.preventDefault(); if (enviando) return;
@@ -343,6 +351,9 @@
       if (!destino) { mostrar('Tu mensaje no se ha enviado', 'El formulario todavía no está conectado a ningún correo. ' + otra); return; }
       // FormSubmit descarta en silencio lo que trae la trampa rellena: aquí no se envía ni se dice que ha llegado
       if (form.elements._honey.value) { mostrar('Tu mensaje no se ha enviado', 'Parece un envío automático. ' + otra); return; }
+      if (!empezado || Date.now() - empezado < MINIMO) { mostrar('Espera un momento', 'Has ido muy deprisa y no lo hemos enviado. Pulsa otra vez en unos segundos.'); return; }
+      if (recientes().length >= (F.maximoPorHora || 3)) { mostrar('Tu mensaje no se ha enviado', 'Ya nos has mandado varios mensajes en la última hora. ' + otra); return; }
+      if (llevaSpam()) { mostrar('Tu mensaje no se ha enviado', 'Lleva alguna expresión habitual del correo basura. Cámbiala y prueba otra vez. ' + otra); return; }
       const cuerpo = new FormData();
       cuerpo.append('_subject', 'Consulta desde la web: ' + valor('negocio'));
       // «email» es el nombre que usa FormSubmit para que podáis pulsar «Responder»
@@ -357,9 +368,9 @@
         // FormSubmit puede contestar 200 y aun así no aceptarlo: solo vale si dice «success»
         const res = await r.json().catch(() => null);
         if (!r.ok || !res || String(res.success) !== 'true') throw new Error('No aceptado');
-        form.reset(); mostrar('Mensaje enviado', 'Gracias. Miramos tu caso y te respondemos al correo que nos has dejado.', true);
+        apuntar(); empezado = 0; form.reset(); mostrar('Mensaje enviado', 'Gracias. Miramos tu caso y te respondemos al correo que nos has dejado.', true);
       } catch (e) {
-        if (e.name === 'AbortError') mostrar('No sabemos si ha llegado', 'El servidor tarda demasiado en contestar. Lo que has escrito sigue aquí. ' + otra);
+        if (e.name === 'AbortError') { apuntar(); mostrar('No sabemos si ha llegado', 'El servidor tarda demasiado en contestar. Lo que has escrito sigue aquí. ' + otra); }
         else mostrar('Tu mensaje no se ha enviado', 'El servicio de envío no lo ha aceptado o no hay conexión. Lo que has escrito sigue aquí: prueba otra vez en un momento. ' + otra);
       }
       finally { clearTimeout(reloj); enviando = false; boton.removeAttribute('aria-disabled'); textoBoton.textContent = 'Enviar mensaje'; }

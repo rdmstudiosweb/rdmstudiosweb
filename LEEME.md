@@ -15,6 +15,8 @@ Todo está en `config.js`:
 ## Formulario
 Los mensajes llegan a `contact.rdmstudios@gmail.com` con FormSubmit, gratis y sin cuenta. El primer envío manda a ese correo un enlace de activación: hasta que lo pulséis, la web avisa de que el mensaje no se ha enviado. Mirad también en spam.
 
+Contra el spam lleva un campo trampa, un tiempo mínimo de 3 segundos, un máximo de mensajes por hora y navegador, y una lista de expresiones bloqueadas. Las dos últimas se cambian en `config.js`. Frenan a robots simples, no un ataque hecho a propósito.
+
 Antes de publicar, completad el titular en `privacidad.html` (nombre legal, NIF y dirección).
 
 ## Publicarla
