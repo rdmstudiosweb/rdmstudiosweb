@@ -48,11 +48,24 @@
     };
   }
 
+  // Pone el glitch a unas palabras de un titular ya partido; se repite mientras se ve y respeta el botón de pausa
+  function glitchTitular(titular, palabras, espera) {
+    const fallos = palabras.map(p => { p.parentElement.classList.add('gl-libre'); return prepararGlitch(p); });
+    const bucle = gsap.timeline({ repeat: -1, repeatDelay: espera, paused: true });
+    fallos.forEach((f, i) => bucle.add(f, .9 + i * .13));
+    let visible = false, pausado = false;
+    const aplicar = () => bucle.paused(pausado || !visible);
+    new IntersectionObserver(e => { visible = e[0].isIntersecting; aplicar(); }, { threshold: 1 }).observe(titular);
+    document.addEventListener('rdm:pausa', e => { pausado = e.detail; aplicar(); });
+  }
+
   function entradaHero(punto) {
+    document.dispatchEvent(new Event('rdm:portada'));
     const tl = gsap.timeline({ onComplete: () => ScrollTrigger.refresh() });
     tl.from('.titular .sube', { yPercent: 105, duration: .95, ease: 'expo.out', stagger: .09 }, 0)
       .from('.piezas i', { scale: 0, duration: .7, ease: 'back.out(1.8)', stagger: { each: .04, from: 'random' } }, .45)
       .from('.hero-texto > *', { y: 26, opacity: 0, duration: .8, ease: 'power3.out', stagger: .08 }, .3);
+    tl.from('.hero-pc', { scale: .4, opacity: 0, duration: .9, ease: 'back.out(1.5)', transformOrigin: '50% 90%' }, .35);
     if (!punto) tl.from('.titular .punto', { scale: 0, duration: .6, ease: 'back.out(3)' }, .75);
     tl.add(portadaViva, 1.6);
   }
@@ -98,7 +111,7 @@
     const boton = $('.pausa'); let pausado = false, visible = true;
     const aplicar = () => vivas.forEach(a => a.paused(pausado || !visible));
     boton.hidden = false;
-    boton.addEventListener('click', () => { pausado = !pausado; boton.textContent = pausado ? 'Reanudar movimiento' : 'Pausar movimiento'; aplicar(); });
+    boton.addEventListener('click', () => { pausado = !pausado; boton.textContent = pausado ? 'Reanudar movimiento' : 'Pausar movimiento'; aplicar(); document.dispatchEvent(new CustomEvent('rdm:pausa', { detail: pausado })); });
     new IntersectionObserver(e => { visible = e[0].isIntersecting; aplicar(); }).observe($('.hero'));
   }
 
@@ -214,7 +227,7 @@
   }
 
   /* ---------- Ejemplos: en pantallas táctiles el cambio se ve al llegar ---------- */
-  if (!quieto && matchMedia('(hover:none)').matches) {
+  if (matchMedia('(hover:none)').matches) {
     const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('cambia', e.isIntersecting)), { threshold: .8 });
     $$('.proy').forEach(p => io.observe(p));
   }
@@ -327,18 +340,16 @@
   $$('[data-titular]').forEach(t => gsap.from(partir(t, 'palabra'), { yPercent: 115, duration: .9, ease: 'expo.out', stagger: .035, scrollTrigger: { trigger: t, start: 'top 86%' } }));
   $$('[data-tinta]').forEach(t => gsap.fromTo(partir(t), { opacity: .16 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: t, start: t.matches('.cierre') ? 'top 96%' : 'top 92%', end: t.matches('.cierre') ? 'top 78%' : 'top 64%', scrub: .2 } }));
 
-  // RDM: las tres iniciales se despliegan en Renovar, Diseñar y Modernizar
+  // RDM: las tres iniciales se despliegan en Renovar, Diseñar y Mejorar
   gsap.timeline({ scrollTrigger: { trigger: '.siglas', start: 'top 82%' } })
     .from('.siglas span', { scale: .6, opacity: 0, transformOrigin: '0 80%', duration: .5, ease: 'back.out(2)', stagger: .1 })
-    .fromTo('.siglas i', { clipPath: 'inset(-20% 100% -20% 0)', x: '-.25em' }, { clipPath: 'inset(-20% -5% -20% -5%)', x: 0, duration: .8, ease: 'expo.out', stagger: .14 }, .45);
+    .fromTo('.siglas i', { clipPath: 'inset(-20% 100% -20% 0)', x: '-.25em' }, { clipPath: 'inset(-20% -15% -20% -15%)', x: 0, duration: .8, ease: 'expo.out', stagger: .14 }, .45);
 
   // «olvidada» falla al llegar y de vez en cuando mientras se ve
   const olvidada = $$('#t-proceso .palabra > span').find(p => p.textContent === 'olvidada');
-  if (olvidada) {
-    const fallar = prepararGlitch(olvidada), bucle = gsap.timeline({ repeat: -1, repeatDelay: 2.6, paused: true }).add(fallar, .9);
-    olvidada.parentElement.classList.add('gl-libre');
-    new IntersectionObserver(e => bucle.paused(!e[0].isIntersecting), { threshold: 1 }).observe($('#t-proceso'));
-  }
+  if (olvidada) glitchTitular($('#t-proceso'), [olvidada], 2.6);
+  // En los ejemplos el fallo recorre el titular entero, palabra a palabra
+  glitchTitular($('#t-proyectos'), $$('#t-proyectos .palabra > span'), 3.4);
 
   // Las tres personas suben desde el suelo y luego les llega la cabeza
   gsap.timeline({ scrollTrigger: { trigger: '.trio', start: 'top 78%' } })
@@ -354,7 +365,7 @@
     gsap.set('.ala', { x: 186, y: 184, svgOrigin: '0 0' });
     gsap.set('.ala', { opacity: 0 });
     const lejos = () => { const s = $('.alcala').getBoundingClientRect(), b = bicho.getBoundingClientRect(), u = 440 / b.width; return { x: -(b.right - s.left) * u * 1.02, y: (150 - b.top + s.top) * u - 200 }; };
-    gsap.timeline({ scrollTrigger: { trigger: '.alcala', start: 'bottom bottom', end: () => '+=' + innerHeight * .6, pin: true, refreshPriority: 1, scrub: .5, invalidateOnRefresh: true, onUpdate(t) { alas.paused(t.progress < .04 || t.progress > .985); }, onLeave: () => alas.pause(), onLeaveBack: () => alas.pause() } })
+    gsap.timeline({ scrollTrigger: { trigger: '.alcala', start: () => innerWidth < 701 ? 'bottom 106%' : 'top 42%', end: () => innerWidth < 701 ? 'bottom 55%' : 'top top', scrub: .7, invalidateOnRefresh: true, onUpdate(t) { alas.paused(t.progress < .04 || t.progress > .985); }, onLeave: () => alas.pause(), onLeaveBack: () => alas.pause() } })
       .to('.ave', { y: 12, duration: .07, ease: 'power1.out' }, 0)
       .to('.ala', { opacity: 1, duration: .02 }, .06).to('.plegada', { opacity: 0, duration: .02 }, .07)
       .to('.cuello', { attr: { d: 'M154 194C128 188 104 180 74 172' }, duration: .16, ease: 'power1.inOut' }, .07)

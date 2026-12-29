@@ -76,6 +76,7 @@ document.documentElement.classList.add('js');
     <span class="linea fina"><span class="sube">Tu web, <br class="solo-movil">todavía no<span class="sr">.</span><i class="punto" aria-hidden="true"></i></span></span>
   </h1>
   <div class="hero-abajo">
+    <div class="piezas" aria-hidden="true"><i class="z-arco"></i><i class="z-punto"></i><i class="z-cuarto"></i><i class="z-caja"></i><i class="z-arco z-azul"></i><i class="z-aro"></i><i class="z-cuarto z-claro"></i><i class="z-arco z-claro"></i><i class="z-punto z-tinta"></i><i class="z-cuarto z-azul z-gira"></i><i class="z-caja z-azul"></i><i class="z-arco z-tinta"></i><i class="z-aro z-azul"></i><i class="z-caja"></i><i class="z-punto"></i></div>
     <div class="hero-texto">
       <p>Somos RDM.STUDIOS, un estudio creativo especializado en rediseñar, modernizar y transformar la presencia digital de negocios y empresas.</p>
       <div class="botones">
@@ -83,14 +84,14 @@ document.documentElement.classList.add('js');
         <a class="enlace" href="#que-hacemos">Descubre qué hacemos</a>
       </div>
     </div>
-    <div class="hero-piezas"><div class="piezas" aria-hidden="true"><i class="z-arco"></i><i class="z-punto"></i><i class="z-cuarto"></i><i class="z-caja"></i><i class="z-arco z-azul"></i><i class="z-aro"></i><i class="z-cuarto z-claro"></i><i class="z-arco z-claro"></i><i class="z-punto z-tinta"></i><i class="z-cuarto z-azul z-gira"></i><i class="z-caja z-azul"></i><i class="z-arco z-tinta"></i><i class="z-aro z-azul"></i><i class="z-caja"></i><i class="z-punto"></i></div><button class="pausa" type="button" hidden>Pausar movimiento</button></div>
+    <div class="hero-pc"><canvas class="ordenador" role="img" aria-label="Un ordenador antiguo, de los de pantalla de tubo, girando sobre un círculo azul. En su pantalla, una web de las de antes se convierte en una nueva."></canvas><button class="pausa" type="button" hidden>Pausar movimiento</button></div>
   </div>
 </section>
 
 <section class="declaracion" aria-label="Por qué existimos">
   <p data-tinta>Sabemos que muchos negocios tienen páginas web que se hicieron hace años y nunca volvieron a actualizarse.</p>
   <p class="cierre" data-tinta>Y no pasa nada: para eso estamos nosotros.</p>
-  <p class="siglas"><span>R<i>enovar.</i></span> <span>D<i>iseñar.</i></span> <span>M<i>odernizar.</i></span></p>
+  <p class="siglas"><span>R<i>enovar.</i></span> <span>D<i>iseñar.</i></span> <span>M<i>ejorar.</i></span></p>
 </section>
 
 <section class="quienes" id="quienes-somos">
@@ -209,8 +210,8 @@ document.documentElement.classList.add('js');
 
 <section class="proyectos" id="proyectos">
   <div class="cabecera-sec">
-    <h2 class="t2" data-titular>Lo que podemos hacer por tu negocio.</h2>
-    <p>Estas seis son propuestas conceptuales: los negocios son inventados y los diseños, nuestros. <span class="con-raton">Pasa el ratón por encima para ver cómo cambian.</span><span class="sin-raton">Mira cómo cambian.</span></p>
+    <h2 class="t2" id="t-proyectos" data-titular>Lo que podemos hacer por tu negocio.</h2>
+    <p>Estas seis son propuestas conceptuales: los negocios son inventados y los diseños, nuestros. <span class="con-raton">Pasa el ratón por encima de la web antigua y verás la nueva.</span><span class="sin-raton">Mira cómo la web antigua se convierte en la nueva.</span></p>
   </div>
   <div class="galeria">
     <article class="proy">
@@ -263,19 +264,19 @@ document.documentElement.classList.add('js');
   </div>
   <form class="formulario" id="formulario" novalidate>
     <fieldset class="chips"><legend>¿Qué necesitas?</legend>
-      <label><input type="radio" name="necesidad" value="Quiero rediseñar mi web" required><span>Quiero rediseñar mi web</span></label>
-      <label><input type="radio" name="necesidad" value="Necesito una web desde cero"><span>Necesito una web desde cero</span></label>
-      <label><input type="radio" name="necesidad" value="Quiero renovar mi logotipo"><span>Quiero renovar mi logotipo</span></label>
-      <label><input type="radio" name="necesidad" value="Necesito mejorar mi imagen de marca"><span>Necesito mejorar mi imagen de marca</span></label>
+      <label><input type="radio" name="necesidad" value="Quiero rediseñar mi web" required><span>Rediseñar mi web</span></label>
+      <label><input type="radio" name="necesidad" value="Necesito una web desde cero"><span>Una web desde cero</span></label>
+      <label><input type="radio" name="necesidad" value="Quiero renovar mi logotipo"><span>Renovar mi logotipo</span></label>
+      <label><input type="radio" name="necesidad" value="Necesito mejorar mi imagen de marca"><span>Mejorar mi marca</span></label>
       <label><input type="radio" name="necesidad" value="Tengo otra idea"><span>Tengo otra idea</span></label>
       <p class="error" id="e-necesidad"></p>
     </fieldset>
     <div class="campo"><label for="f-nombre">Tu nombre</label><input id="f-nombre" name="nombre" autocomplete="name" required maxlength="80"><p class="error" id="e-nombre"></p></div>
     <div class="campo"><label for="f-negocio">Nombre del negocio</label><input id="f-negocio" name="negocio" autocomplete="organization" required maxlength="120"><p class="error" id="e-negocio"></p></div>
-    <div class="campo"><label for="f-correo">Correo electrónico</label><input id="f-correo" name="correo" type="email" autocomplete="email" required maxlength="120"><p class="error" id="e-correo"></p></div>
-    <div class="campo"><label for="f-telefono">Teléfono <small>opcional</small></label><input id="f-telefono" name="telefono" type="tel" autocomplete="tel" maxlength="20"><p class="error" id="e-telefono"></p></div>
-    <div class="campo ancho"><label for="f-web">Tu web actual <small>si tienes</small></label><input id="f-web" name="web" inputmode="url" autocomplete="url" placeholder="www.tunegocio.es" maxlength="200"><p class="error" id="e-web"></p></div>
-    <div class="campo ancho"><label for="f-mensaje">¿Qué te gustaría mejorar?</label><textarea id="f-mensaje" name="mensaje" rows="4" required maxlength="3000"></textarea><p class="error" id="e-mensaje"></p></div>
+    <div class="campo tercio"><label for="f-correo">Tu correo</label><input id="f-correo" name="correo" type="email" autocomplete="email" required maxlength="120"><p class="error" id="e-correo"></p></div>
+    <div class="campo tercio"><label for="f-telefono">Teléfono <small>opcional</small></label><input id="f-telefono" name="telefono" type="tel" autocomplete="tel" maxlength="20"><p class="error" id="e-telefono"></p></div>
+    <div class="campo tercio web"><label for="f-web">Tu web <small>si tienes</small></label><input id="f-web" name="web" inputmode="url" autocomplete="url" placeholder="www.tunegocio.es" maxlength="200"><p class="error" id="e-web"></p></div>
+    <div class="campo ancho"><label for="f-mensaje">¿Qué te gustaría mejorar?</label><textarea id="f-mensaje" name="mensaje" rows="2" required maxlength="3000"></textarea><p class="error" id="e-mensaje"></p></div>
     <div class="trampa" aria-hidden="true"><label>No rellenes esto<input name="apellido2" tabindex="-1" autocomplete="off"></label></div>
     <div class="ancho enviar"><button class="boton boton-azul" type="submit"><span>Enviar mensaje</span></button><p class="nota-datos">Solo usamos tus datos para responderte.</p></div>
     <div class="ancho aviso" role="status" aria-live="polite" tabindex="-1"></div>
@@ -290,7 +291,7 @@ document.documentElement.classList.add('js');
   </div>
   <a class="pie-logo" href="#inicio" aria-label="RDM.STUDIOS, volver arriba"><svg viewBox="104 527 1048 179" aria-hidden="true"><g class="lg-tinta"><g class="letra"><path d="M104 702V648A76 76 0 0 1 180 572H198V615H182A33 33 0 0 0 149 648V702Z"/></g><g class="letra"><path fill-rule="evenodd" d="M334 527V639A71 67 0 1 1 290 577V527Z M288 638.8A25.5 25.3 0 1 0 237 638.8A25.5 25.3 0 1 0 288 638.8Z"/></g><g class="letra"><path d="M331 702V638A66 66 0 0 1 441 588.6A66 66 0 0 1 485 572C523 572 546.3 601 546.3 638V702H501.5V636C501.5 621 493.5 614.5 481.8 614.5A20.8 21.5 0 0 0 461 636V702H417V636A21 21.5 0 0 0 375 636V702Z"/></g><g class="letra" fill="none" stroke="currentColor" stroke-width="14.9"><path d="M672.5 617.8c-6.5-9.3-16.5-14.3-28-14.3c-15.5 0-25.6 9.5-25.6 21c0 13.5 11.1 18.3 25.6 21.8c17.5 4.2 29.1 9.7 29.1 23.7c0 12.5-11.6 21-27.6 21c-14 0-24.5-6-32.1-17.5"/></g><g class="letra" fill="none" stroke="currentColor" stroke-width="14.9"><path d="M703.6 574.5V671.5Q703.6 689 723 689H734.3M682 605.8H734"/></g><g class="letra" fill="none" stroke="currentColor" stroke-width="14.9"><path d="M749.7 599V655C749.7 678 763 690.7 782 690.7C802 690.7 817.4 677 817.4 655M817.4 599V695.3"/></g><g class="letra" fill="none" stroke="currentColor" stroke-width="14.9"><ellipse cx="884.2" cy="647.3" rx="41.6" ry="43.4"/><path d="M925.7 558.4V695.3"/></g><g class="letra"><path fill="none" stroke="currentColor" stroke-width="14.9" d="M955.4 599V695.3"/><circle cx="955.2" cy="569.6" r="10.3" fill="currentColor"/></g><g class="letra" fill="none" stroke="currentColor" stroke-width="14.9"><ellipse cx="1023.7" cy="647.3" rx="42.2" ry="43.4"/></g><g class="letra" fill="none" stroke="currentColor" stroke-width="14.9"><path d="M1141.7 617.8c-6.5-9.3-16.5-14.3-28-14.3c-15.5 0-25.6 9.5-25.6 21c0 13.5 11.1 18.3 25.6 21.8c17.5 4.2 29.1 9.7 29.1 23.7c0 12.5-11.6 21-27.6 21c-14 0-24.5-6-32.1-17.5"/></g></g><circle class="lg-punto" cx="577" cy="676.6" r="24.5"/></svg></a>
   <div class="pie-fin">
-    <p>RDM.STUDIOS<br>Renovar. Diseñar. Modernizar.<br><a href="mailto:contact.rdmstudios@gmail.com">contact.rdmstudios@gmail.com</a></p>
+    <p>RDM.STUDIOS<br>Renovar. Diseñar. Mejorar.<br><a href="mailto:contact.rdmstudios@gmail.com">contact.rdmstudios@gmail.com</a></p>
     <nav aria-label="Pie"><a href="#quienes-somos">Quiénes somos</a><a href="#que-hacemos">Qué hacemos</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a></nav>
   </div>
 </footer>
@@ -299,6 +300,7 @@ document.documentElement.classList.add('js');
 <script src="recursos/js/tipos.js"></script>
 <script src="recursos/js/gsap.min.js"></script>
 <script src="recursos/js/ScrollTrigger.min.js"></script>
+<script src="recursos/js/ordenador.js"></script>
 <script src="recursos/js/web.js"></script>
 </body>
 </html>

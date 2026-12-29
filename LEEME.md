@@ -18,6 +18,7 @@ Subid todo menos `fuentes/`, `brand/`, `LEEME.md` y la carpeta oculta `.git`. La
 ## Carpetas
 - `brand/`: logo original y versiones vectoriales (`logo.svg` y `logo-claro.svg`).
 - `recursos/`: estilos, comportamiento, letra e imágenes de la web.
+- `recursos/js/ordenador.js`: el ordenador antiguo en 3D de la portada. No usa librerías ni imágenes.
 - `fuentes/conceptos/`: las seis webs inventadas de los ejemplos y sus versiones antiguas, en HTML editable.
 
 ## Proyectos
