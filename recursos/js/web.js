@@ -1,4 +1,4 @@
-/* RDM.STUDIO: comportamiento de la web. Los datos se cambian en /config.js */
+/* RDM.STUDIOS: comportamiento de la web. Los datos se cambian en /config.js */
 (() => {
   'use strict';
   const $ = (s, c = document) => c.querySelector(s);

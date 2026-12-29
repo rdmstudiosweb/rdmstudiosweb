@@ -1,4 +1,4 @@
-# Web de RDM.STUDIO
+# Web de RDM.STUDIOS
 
 ## Verla
 Doble clic en `index.html`. No necesita instalación, servidor ni conexión.
