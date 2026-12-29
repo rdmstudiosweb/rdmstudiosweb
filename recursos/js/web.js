@@ -72,7 +72,6 @@
     document.dispatchEvent(new Event('rdm:portada'));
     const tl = gsap.timeline({ onComplete: () => ScrollTrigger.refresh() });
     tl.from('.titular .sube', { yPercent: 105, duration: .95, ease: 'expo.out', stagger: .09 }, 0)
-      .from('.piezas i', { scale: 0, duration: .7, ease: 'back.out(1.8)', stagger: { each: .04, from: 'random' } }, .45)
       .from('.hero-texto > *', { y: 26, opacity: 0, duration: .8, ease: 'power3.out', stagger: .08 }, .3);
     tl.from('.hero-pc', { scale: .4, opacity: 0, duration: .9, ease: 'back.out(1.5)', transformOrigin: '50% 90%' }, .35)
       .from('.ventanas .v', { scale: .7, opacity: 0, duration: .32, ease: 'back.out(2)', stagger: .16 }, .8);
@@ -104,19 +103,6 @@
     onda.add(fallar, .3).to(letras, { keyframes: [{ fontWeight: 900, duration: .45, ease: 'sine.out', snap: { fontWeight: 50 } }, { fontWeight: 300, duration: .7, ease: 'sine.inOut', snap: { fontWeight: 50 } }], stagger: .075 }, 1.5)
       .to('.titular .punto', { keyframes: [{ y: '-.55em', duration: .28, ease: 'power2.out' }, { y: 0, duration: .5, ease: 'bounce.out' }] }, '-=.75');
     vivas.push(onda);
-    // 2. Las piezas del logo se deslizan a los huecos libres
-    const piezas = $$('.piezas i');
-    if (piezas.length && piezas[0].offsetParent) {
-      const pos = piezas.map((_, i) => i), giro = piezas.map(() => 0); let ultima = -1;
-      vivas.push(gsap.timeline({ repeat: -1 }).to({}, { duration: .5, onComplete() {
-        const libres = [...Array(18).keys()].filter(c => !pos.includes(c)), ops = [];
-        libres.forEach(l => pos.forEach((c, i) => { if (i !== ultima && ((Math.floor(l / 6) === Math.floor(c / 6) && Math.abs(l - c) === 1) || Math.abs(l - c) === 6)) ops.push([i, l]); }));
-        if (!ops.length) { ultima = -1; return; }
-        const [i, l] = ops[Math.floor(Math.random() * ops.length)];
-        pos[i] = l; ultima = i; giro[i] += 90;
-        gsap.to(piezas[i], { xPercent: (l % 6 - i % 6) * 100, yPercent: (Math.floor(l / 6) - Math.floor(i / 6)) * 100, rotate: giro[i], duration: .46, ease: 'power3.inOut' });
-      } }));
-    }
     // Se para fuera de la pantalla o con el botón
     const boton = $('.pausa'); let pausado = false, visible = true;
     const aplicar = () => vivas.forEach(a => a.paused(pausado || !visible));
