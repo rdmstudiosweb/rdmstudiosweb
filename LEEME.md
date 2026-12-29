@@ -20,7 +20,7 @@ Contra el spam lleva un campo trampa, un tiempo mínimo de 3 segundos, un máxim
 Antes de publicar, completad el titular en `privacidad.html` (nombre legal, NIF y dirección).
 
 ## Publicarla
-Subid todo menos `fuentes/`, `brand/`, `LEEME.md` y la carpeta oculta `.git`. Las direcciones de `index.html`, `robots.txt` y `sitemap.xml` ya apuntan a `https://rdm.studio/`.
+Subid todo menos `fuentes/`, `brand/`, `LEEME.md`, `LICENSE.md` y la carpeta oculta `.git`. Las direcciones de `index.html`, `robots.txt` y `sitemap.xml` ya apuntan a `https://rdm.studio/`.
 
 ## Carpetas
 - `brand/`: logo original y versiones vectoriales (`logo.svg` y `logo-claro.svg`).
