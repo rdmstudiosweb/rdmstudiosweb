@@ -54,6 +54,25 @@ main:focus{outline:none}
 .enlace{display:inline-block;padding:.7em 0;font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - .5em)/100% 2px no-repeat;transition:background-size .45s var(--sale)}
 @media(hover:hover){.enlace:hover{background-size:0 2px;background-position:100% calc(100% - .5em)}}
 
+/* Barra de desplazamiento: el trazo negro y el punto azul del logo, sobre un carril fino. Es la del navegador, solo cambia el dibujo */
+@media(hover:hover) and (pointer:fine) and (forced-colors:none){
+  html::-webkit-scrollbar{width:18px}
+  html::-webkit-scrollbar-button{display:none;height:0}
+  html::-webkit-scrollbar-track{background:linear-gradient(var(--linea),var(--linea)) 50% 0/2px 100% no-repeat var(--crema)}
+  html::-webkit-scrollbar-thumb{--b:var(--tinta);--p:var(--azul);min-height:84px;background:
+    radial-gradient(circle at 50% calc(100% - 9px),var(--p) 5.5px,transparent 6px),
+    radial-gradient(circle at 50% 8px,var(--b) 3.6px,transparent 4.2px) 0 0/100% 8px no-repeat,
+    radial-gradient(circle at 50% 0,var(--b) 3.6px,transparent 4.2px) 0 calc(100% - 18px)/100% 5px no-repeat,
+    linear-gradient(var(--b),var(--b)) 50% 8px/8px calc(100% - 31px) no-repeat,
+    linear-gradient(var(--crema),var(--crema)) 50% 100%/100% 24px no-repeat}
+  html::-webkit-scrollbar-thumb:hover{--b:var(--azul);--p:var(--tinta)}
+  html::-webkit-scrollbar-thumb:active{--b:var(--azul);--p:var(--azul)}
+  .campo>textarea::-webkit-scrollbar{width:8px}
+  .campo>textarea::-webkit-scrollbar-thumb{border-radius:8px;background:var(--azul-claro)}
+}
+/* Firefox solo deja elegir los colores */
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:var(--tinta) var(--crema)}.campo>textarea{scrollbar-color:var(--azul-claro) transparent;scrollbar-width:thin}}
+
 /* Animación de inicio */
 .intro{display:none}
 .con-intro .intro{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--crema)}
