@@ -9,12 +9,11 @@ Todo está en `config.js`:
 | Dato | Para qué sirve |
 | --- | --- |
 | `correo` | Aparece en Contacto y en la página de privacidad |
-| `whatsapp` | Activa el enlace de WhatsApp |
-| `formulario.destino` | Dirección que recibe los mensajes. Sin ella, la web avisa de que el mensaje no se ha enviado |
+| `formulario.destino` | Dirección que recibe los mensajes. Sin ella, el formulario abre el correo del visitante con el mensaje escrito |
 | `formulario.camposExtra` | Claves que pida el servicio de formularios |
 | `titular` | Nombre, NIF y dirección para el aviso legal |
 
-En `privacidad.html` falta escribir el nombre del servicio de formularios que elijáis. Conviene que un profesional revise ese texto.
+Si algún día conectáis un servicio de formularios, contadlo en `privacidad.html`, en «Quién más los ve». Conviene que un profesional revise ese texto.
 
 ## Publicarla
 Subid todo menos `fuentes/`, `brand/`, `LEEME.md` y la carpeta oculta `.git`. Las direcciones de `index.html`, `robots.txt` y `sitemap.xml` ya apuntan a `https://rdm.studio/`.

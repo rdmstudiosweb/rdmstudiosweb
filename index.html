@@ -24,11 +24,19 @@
 <link rel="stylesheet" href="recursos/css/estilos.css">
 <script>
 document.documentElement.classList.add('js');
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash)document.documentElement.classList.add('con-intro');
+(function(){
+  // Al recargar (F5) se vuelve arriba y se repite la animación de inicio
+  var n=performance.getEntriesByType('navigation')[0];
+  if(n&&n.type==='reload'){
+    history.scrollRestoration='manual';
+    if(location.hash)try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}
+  }
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash)document.documentElement.classList.add('con-intro');
+})();
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"ProfessionalService","@id":"https://rdm.studio/#estudio","name":"RDM.STUDIOS","url":"https://rdm.studio/","image":"https://rdm.studio/recursos/img/compartir.png","logo":"https://rdm.studio/recursos/img/icono-512.png","description":"Estudio creativo de Alcalá de Henares especializado en rediseño web, desarrollo de páginas web e identidad visual para negocios locales.","address":{"@type":"PostalAddress","addressLocality":"Alcalá de Henares","addressRegion":"Madrid","addressCountry":"ES"},"areaServed":[{"@type":"City","name":"Alcalá de Henares"},{"@type":"AdministrativeArea","name":"Corredor del Henares"}],"makesOffer":[
+{"@type":"ProfessionalService","@id":"https://rdm.studio/#estudio","name":"RDM.STUDIOS","url":"https://rdm.studio/","email":"contact.rdmstudios@gmail.com","image":"https://rdm.studio/recursos/img/compartir.png","logo":"https://rdm.studio/recursos/img/icono-512.png","description":"Estudio creativo de Alcalá de Henares especializado en rediseño web, desarrollo de páginas web e identidad visual para negocios locales.","address":{"@type":"PostalAddress","addressLocality":"Alcalá de Henares","addressRegion":"Madrid","addressCountry":"ES"},"areaServed":[{"@type":"City","name":"Alcalá de Henares"},{"@type":"AdministrativeArea","name":"Corredor del Henares"}],"makesOffer":[
 {"@type":"Offer","itemOffered":{"@type":"Service","name":"Rediseño web"}},
 {"@type":"Offer","itemOffered":{"@type":"Service","name":"Desarrollo web"}},
 {"@type":"Offer","itemOffered":{"@type":"Service","name":"Rebranding e identidad visual"}},
@@ -75,6 +83,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash)docum
         <a class="boton" href="#contacto" data-necesidad="Quiero rediseñar mi web"><span>Quiero renovar mi web</span></a>
         <a class="enlace" href="#que-hacemos">Descubre qué hacemos</a>
       </div>
+      <div class="piezas" aria-hidden="true"><i class="z-arco"></i><i class="z-punto"></i><i class="z-cuarto"></i><i class="z-caja"></i><i class="z-aro"></i><i class="z-arco z-azul"></i><i class="z-cuarto z-claro"></i><i class="z-punto z-tinta"></i></div>
     </div>
     <div class="escena">
       <figure class="ventana">
@@ -88,7 +97,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash)docum
         </div>
       </figure>
       <div class="telefono hero-tel" aria-hidden="true"><img src="recursos/img/portada-movil.webp" width="560" height="1212" alt=""></div>
-      <p class="pie-escena">Arrastra el punto azul. La panadería es inventada; el problema, no tanto.</p>
+      <div class="pie-escena"><p>Arrastra el punto azul. La panadería es inventada; el problema, no tanto.</p><button class="pausa" type="button" hidden>Pausar movimiento</button></div>
     </div>
   </div>
 </section>
@@ -115,19 +124,9 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash)docum
 <section class="alcala" aria-labelledby="t-alcala">
   <div class="alcala-cab">
     <h2 class="t2" id="t-alcala" data-titular>Somos de aquí. Trabajamos con negocios de aquí.</h2>
-    <p>Alcalá se recorre de negocio en negocio, bajo los soportales de la calle Mayor. Con los arcos de la «m» de nuestro logo hemos dibujado los nuestros. Detrás de cada uno hay alguien que merece una web mejor.</p>
+    <p>Alcalá se recorre de negocio en negocio, bajo los soportales de la calle Mayor. Talleres, autoescuelas, restaurantes, panaderías, clínicas, comercios: detrás de cada puerta hay alguien que merece una web mejor.</p>
     <svg class="ciguena" viewBox="0 0 220 250" aria-hidden="true"><path d="M112 140V214M132 140V214" stroke="#0D1BEB" stroke-width="7"/><path d="M50 110a62 46 0 0 0 124 0Z" fill="#FEFAF2"/><path d="M112 110h100l-36 34a62 46 0 0 1-64-34Z" fill="#5964FF"/><g class="cuello"><path d="M66 124C60 90 84 76 70 44" stroke="#FEFAF2" stroke-width="20" fill="none" stroke-linecap="round"/><circle cx="68" cy="40" r="19" fill="#FEFAF2"/><path d="M54 32 0 50l54 6Z" fill="#5964FF"/><circle cx="63" cy="37" r="3.6" fill="#090909"/></g><path d="M58 212h128l-18 38H76Z" fill="#FEFAF2"/><path d="M46 214 92 246M70 206l60 40M196 212l-44 36M170 204l-56 42" stroke="#090909" stroke-width="4"/></svg>
   </div>
-  <ul class="arcos" tabindex="0" aria-label="Negocios con los que trabajamos">
-    <li><div class="arco"><svg viewBox="0 0 120 120"><g class="mueve"><path d="M10 104V74a16 16 0 0 1 14-16l12-26a14 14 0 0 1 12-8h24a14 14 0 0 1 12 8l12 26a16 16 0 0 1 14 16v30H92V94H28v10Z"/><path d="m42 56 8-18h20l8 18Z" fill="#FEFAF2"/><circle cx="30" cy="76" r="8" fill="#0D1BEB"/><circle cx="90" cy="76" r="8" fill="#0D1BEB"/></g></svg></div><span>Talleres</span></li>
-    <li><div class="arco"><svg viewBox="0 0 120 120"><g class="mueve"><rect x="16" y="16" width="88" height="88" rx="12" fill="#0D1BEB"/><path d="M42 32h16v42h26v14H42Z" fill="#FEFAF2"/></g></svg></div><span>Autoescuelas</span></li>
-    <li><div class="arco"><svg viewBox="0 0 120 120"><rect x="6" y="88" width="108" height="14" rx="7"/><g class="mueve"><path d="M16 80a44 44 0 0 1 88 0Z"/><circle cx="60" cy="28" r="9" fill="#0D1BEB"/></g></svg></div><span>Restaurantes</span></li>
-    <li><div class="arco"><svg viewBox="0 0 120 120"><g class="mueve"><path d="M12 104V66a48 40 0 0 1 96 0v38Z"/><path d="M32 74l14-24M53 74l14-24M74 74l14-24" stroke="#FEFAF2" stroke-width="8" stroke-linecap="round"/></g></svg></div><span>Panaderías y pastelerías</span></li>
-    <li><div class="arco"><svg viewBox="0 0 120 120"><g class="mueve"><path d="M42 14h36v28h28v36H78v28H42V78H14V42h28Z" fill="#0D1BEB"/></g></svg></div><span>Clínicas</span></li>
-    <li><div class="arco"><svg viewBox="0 0 120 120"><path d="M20 56h80v48H20Z"/><path d="M58 104V74a13 13 0 0 1 26 0v30Z" fill="#FEFAF2"/><rect x="30" y="66" width="20" height="20" fill="#FEFAF2"/><g class="mueve"><path d="M20 18h80l10 30a12.5 12.5 0 0 1-25 0 12.5 12.5 0 0 1-25 0 12.5 12.5 0 0 1-25 0 12.5 12.5 0 0 1-25 0Z" fill="#0D1BEB"/></g></svg></div><span>Comercios</span></li>
-    <li><div class="arco"><svg viewBox="0 0 120 120"><g class="mueve"><path d="M40 44V34a20 20 0 0 1 40 0v10" fill="none" stroke="#090909" stroke-width="10"/><rect x="10" y="42" width="100" height="62" rx="10"/><path d="M10 68h100" stroke="#FEFAF2" stroke-width="6"/><circle cx="60" cy="69" r="10" fill="#0D1BEB"/></g></svg></div><span>Empresas de servicios</span></li>
-    <li class="tuyo"><a href="#contacto"><div class="arco"><svg viewBox="0 0 120 120"><circle class="mueve" cx="60" cy="78" r="26" fill="#FEFAF2"/></svg></div><span>El tuyo</span></a></li>
-  </ul>
 </section>
 
 <section class="hacemos" id="que-hacemos">
@@ -213,34 +212,28 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash)docum
   </div>
   <div class="galeria">
     <article class="proy" data-clave="taller" data-sector="Automoción" data-cambia="La cita está siempre a mano y los servicios se buscan por síntoma: un testigo encendido, un ruido al frenar, la ITV." style="--fondo:#E9E4D8">
-      <div class="marco"><div class="ventana"><div class="ventana-barra" aria-hidden="true"><i></i><i></i><i></i></div><div class="larga"><img src="recursos/img/taller-larga.webp" width="1200" height="1770" alt="Propuesta de web para Taller mecánico Biela" loading="lazy" decoding="async"></div></div><div class="telefono" aria-hidden="true"><img src="recursos/img/taller-movil.webp" width="560" height="3040" alt="" loading="lazy" decoding="async"></div></div>
-      <div class="proy-datos"><h3><button type="button" aria-haspopup="dialog">Taller mecánico Biela</button></h3><span class="sector">Automoción</span></div>
-      <p class="proy-desc">Un taller que explica las averías como las cuenta el cliente: por lo que le pasa al coche, no por el nombre de la pieza.</p><p class="tipo-tr">Propuesta conceptual</p>
+      <div class="marco"><img class="mini-antes" src="recursos/img/taller-mini-antes.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><img class="mini" src="recursos/img/taller-mini.webp" width="640" height="400" alt="Propuesta de web para Taller mecánico Biela" loading="lazy" decoding="async"></div>
+      <h3><button type="button" aria-haspopup="dialog">Taller mecánico Biela</button></h3><p class="sector">Automoción</p><p class="proy-desc" hidden>Un taller que explica las averías como las cuenta el cliente: por lo que le pasa al coche, no por el nombre de la pieza.</p>
     </article>
     <article class="proy" data-clave="resto" data-sector="Hostelería" data-cambia="La carta deja de ser un PDF. Los precios se leen en el móvil y reservar no exige llamar." style="--fondo:#E3E4FA">
-      <div class="marco"><div class="ventana"><div class="ventana-barra" aria-hidden="true"><i></i><i></i><i></i></div><div class="larga"><img src="recursos/img/resto-larga.webp" width="1200" height="1582" alt="Propuesta de web para Restaurante Casa Lumbre" loading="lazy" decoding="async"></div></div><div class="telefono" aria-hidden="true"><img src="recursos/img/resto-movil.webp" width="560" height="2672" alt="" loading="lazy" decoding="async"></div></div>
-      <div class="proy-datos"><h3><button type="button" aria-haspopup="dialog">Restaurante Casa Lumbre</button></h3><span class="sector">Hostelería</span></div>
-      <p class="proy-desc">Una portada que abre el apetito, la carta con precios a la vista y la reserva en un toque.</p><p class="tipo-tr">Propuesta conceptual</p>
+      <div class="marco"><img class="mini-antes" src="recursos/img/resto-mini-antes.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><img class="mini" src="recursos/img/resto-mini.webp" width="640" height="400" alt="Propuesta de web para Restaurante Casa Lumbre" loading="lazy" decoding="async"></div>
+      <h3><button type="button" aria-haspopup="dialog">Restaurante Casa Lumbre</button></h3><p class="sector">Hostelería</p><p class="proy-desc" hidden>Una portada que abre el apetito, la carta con precios a la vista y la reserva en un toque.</p>
     </article>
     <article class="proy" data-clave="auto" data-sector="Formación" data-cambia="Los permisos se comparan de un vistazo y el proceso, del teórico al examen, cabe en cuatro pasos." style="--fondo:#0D1BEB">
-      <div class="marco"><div class="ventana"><div class="ventana-barra" aria-hidden="true"><i></i><i></i><i></i></div><div class="larga"><img src="recursos/img/auto-larga.webp" width="1200" height="1862" alt="Propuesta de web para Autoescuela Vía Libre" loading="lazy" decoding="async"></div></div><div class="telefono" aria-hidden="true"><img src="recursos/img/auto-movil.webp" width="560" height="3723" alt="" loading="lazy" decoding="async"></div></div>
-      <div class="proy-datos"><h3><button type="button" aria-haspopup="dialog">Autoescuela Vía Libre</button></h3><span class="sector">Formación</span></div>
-      <p class="proy-desc">Para alumnos de dieciocho años que miran todo en el móvil y quieren saber cómo funciona antes de entrar por la puerta.</p><p class="tipo-tr">Propuesta conceptual</p>
+      <div class="marco"><img class="mini-antes" src="recursos/img/auto-mini-antes.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><img class="mini" src="recursos/img/auto-mini.webp" width="640" height="400" alt="Propuesta de web para Autoescuela Vía Libre" loading="lazy" decoding="async"></div>
+      <h3><button type="button" aria-haspopup="dialog">Autoescuela Vía Libre</button></h3><p class="sector">Formación</p><p class="proy-desc" hidden>Para alumnos de dieciocho años que miran todo en el móvil y quieren saber cómo funciona antes de entrar por la puerta.</p>
     </article>
     <article class="proy" data-clave="clin" data-sector="Salud" data-cambia="El paciente elige según lo que le ocurre, no según el nombre del tratamiento." style="--fondo:#E9E4D8">
-      <div class="marco"><div class="ventana"><div class="ventana-barra" aria-hidden="true"><i></i><i></i><i></i></div><div class="larga"><img src="recursos/img/clin-larga.webp" width="1200" height="1565" alt="Propuesta de web para Clínica dental Muela" loading="lazy" decoding="async"></div></div><div class="telefono" aria-hidden="true"><img src="recursos/img/clin-movil.webp" width="560" height="2978" alt="" loading="lazy" decoding="async"></div></div>
-      <div class="proy-datos"><h3><button type="button" aria-haspopup="dialog">Clínica dental Muela</button></h3><span class="sector">Salud</span></div>
-      <p class="proy-desc">Ir al dentista ya impone bastante. La web tranquiliza, explica y deja pedir cita sin rodeos.</p><p class="tipo-tr">Propuesta conceptual</p>
+      <div class="marco"><img class="mini-antes" src="recursos/img/clin-mini-antes.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><img class="mini" src="recursos/img/clin-mini.webp" width="640" height="400" alt="Propuesta de web para Clínica dental Muela" loading="lazy" decoding="async"></div>
+      <h3><button type="button" aria-haspopup="dialog">Clínica dental Muela</button></h3><p class="sector">Salud</p><p class="proy-desc" hidden>Ir al dentista ya impone bastante. La web tranquiliza, explica y deja pedir cita sin rodeos.</p>
     </article>
     <article class="proy" data-clave="pan" data-sector="Alimentación" data-cambia="Desaparecen las noticias de 2009. Lo primero que se ve es el pan, el horario y cómo encargar." style="--fondo:#0D1BEB">
-      <div class="marco"><div class="ventana"><div class="ventana-barra" aria-hidden="true"><i></i><i></i><i></i></div><div class="larga"><img src="recursos/img/pan-larga.webp" width="1200" height="1903" alt="Propuesta de web para Panadería Pan de Abril" loading="lazy" decoding="async"></div></div><div class="telefono" aria-hidden="true"><img src="recursos/img/pan-movil.webp" width="560" height="3203" alt="" loading="lazy" decoding="async"></div></div>
-      <div class="proy-datos"><h3><button type="button" aria-haspopup="dialog">Panadería Pan de Abril</button></h3><span class="sector">Alimentación</span></div>
-      <p class="proy-desc">El olor no se puede poner en una web, pero el color sí. Lo que hay hoy en el horno, el horario y los encargos, nada más entrar.</p><p class="tipo-tr">Propuesta conceptual</p>
+      <div class="marco"><img class="mini-antes" src="recursos/img/pan-mini-antes.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><img class="mini" src="recursos/img/pan-mini.webp" width="640" height="400" alt="Propuesta de web para Panadería Pan de Abril" loading="lazy" decoding="async"></div>
+      <h3><button type="button" aria-haspopup="dialog">Panadería Pan de Abril</button></h3><p class="sector">Alimentación</p><p class="proy-desc" hidden>El olor no se puede poner en una web, pero el color sí. Lo que hay hoy en el horno, el horario y los encargos, nada más entrar.</p>
     </article>
     <article class="proy" data-clave="flor" data-sector="Comercio local" data-cambia="Los ramos cambian cada semana sin rehacer la página y el encargo empieza por la persona que lo recibe." style="--fondo:#E3E4FA">
-      <div class="marco"><div class="ventana"><div class="ventana-barra" aria-hidden="true"><i></i><i></i><i></i></div><div class="larga"><img src="recursos/img/flor-larga.webp" width="1200" height="2013" alt="Propuesta de web para Floristería Tallo" loading="lazy" decoding="async"></div></div><div class="telefono" aria-hidden="true"><img src="recursos/img/flor-movil.webp" width="560" height="2754" alt="" loading="lazy" decoding="async"></div></div>
-      <div class="proy-datos"><h3><button type="button" aria-haspopup="dialog">Floristería Tallo</button></h3><span class="sector">Comercio local</span></div>
-      <p class="proy-desc">Una tienda de barrio con escaparate propio en Internet: los ramos de la semana, ilustrados y listos para encargar.</p><p class="tipo-tr">Propuesta conceptual</p>
+      <div class="marco"><img class="mini-antes" src="recursos/img/flor-mini-antes.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><img class="mini" src="recursos/img/flor-mini.webp" width="640" height="400" alt="Propuesta de web para Floristería Tallo" loading="lazy" decoding="async"></div>
+      <h3><button type="button" aria-haspopup="dialog">Floristería Tallo</button></h3><p class="sector">Comercio local</p><p class="proy-desc" hidden>Una tienda de barrio con escaparate propio en Internet: los ramos de la semana, ilustrados y listos para encargar.</p>
     </article>
     <a class="siguiente" href="#contacto"><span>El siguiente puede ser el tuyo</span><i class="punto" aria-hidden="true"></i></a>
   </div>
@@ -263,7 +256,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash)docum
     <p>Cuéntanos qué negocio tienes y qué te gustaría mejorar. Nosotros nos encargamos de estudiar cómo podemos ayudarte.</p>
     <dl class="datos">
       <div><dt>Correo</dt><dd data-dato="correo">Pendiente de configurar</dd></div>
-      <div data-fila="whatsapp"><dt>WhatsApp</dt><dd data-dato="whatsapp">Pendiente de configurar</dd></div>
       <div><dt>Dónde estamos</dt><dd>Alcalá de Henares, Madrid</dd></div>
     </dl>
   </div>
@@ -297,7 +289,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash)docum
   </div>
   <a class="pie-logo" href="#inicio" aria-label="RDM.STUDIOS, volver arriba"><svg viewBox="104 527 1048 179" aria-hidden="true"><g class="lg-tinta"><g class="letra"><path d="M104 702V648A76 76 0 0 1 180 572H198V615H182A33 33 0 0 0 149 648V702Z"/></g><g class="letra"><path fill-rule="evenodd" d="M334 527V639A71 67 0 1 1 290 577V527Z M288 638.8A25.5 25.3 0 1 0 237 638.8A25.5 25.3 0 1 0 288 638.8Z"/></g><g class="letra"><path d="M331 702V638A66 66 0 0 1 441 588.6A66 66 0 0 1 485 572C523 572 546.3 601 546.3 638V702H501.5V636C501.5 621 493.5 614.5 481.8 614.5A20.8 21.5 0 0 0 461 636V702H417V636A21 21.5 0 0 0 375 636V702Z"/></g><g class="letra" fill="none" stroke="currentColor" stroke-width="14.9"><path d="M672.5 617.8c-6.5-9.3-16.5-14.3-28-14.3c-15.5 0-25.6 9.5-25.6 21c0 13.5 11.1 18.3 25.6 21.8c17.5 4.2 29.1 9.7 29.1 23.7c0 12.5-11.6 21-27.6 21c-14 0-24.5-6-32.1-17.5"/></g><g class="letra" fill="none" stroke="currentColor" stroke-width="14.9"><path d="M703.6 574.5V671.5Q703.6 689 723 689H734.3M682 605.8H734"/></g><g class="letra" fill="none" stroke="currentColor" stroke-width="14.9"><path d="M749.7 599V655C749.7 678 763 690.7 782 690.7C802 690.7 817.4 677 817.4 655M817.4 599V695.3"/></g><g class="letra" fill="none" stroke="currentColor" stroke-width="14.9"><ellipse cx="884.2" cy="647.3" rx="41.6" ry="43.4"/><path d="M925.7 558.4V695.3"/></g><g class="letra"><path fill="none" stroke="currentColor" stroke-width="14.9" d="M955.4 599V695.3"/><circle cx="955.2" cy="569.6" r="10.3" fill="currentColor"/></g><g class="letra" fill="none" stroke="currentColor" stroke-width="14.9"><ellipse cx="1023.7" cy="647.3" rx="42.2" ry="43.4"/></g><g class="letra" fill="none" stroke="currentColor" stroke-width="14.9"><path d="M1141.7 617.8c-6.5-9.3-16.5-14.3-28-14.3c-15.5 0-25.6 9.5-25.6 21c0 13.5 11.1 18.3 25.6 21.8c17.5 4.2 29.1 9.7 29.1 23.7c0 12.5-11.6 21-27.6 21c-14 0-24.5-6-32.1-17.5"/></g></g><circle class="lg-punto" cx="577" cy="676.6" r="24.5"/></svg></a>
   <div class="pie-fin">
-    <p>RDM.STUDIOS, diseño web en Alcalá de Henares, Madrid.</p>
+    <p>RDM.STUDIOS, diseño web en Alcalá de Henares, Madrid.<br><a href="mailto:contact.rdmstudios@gmail.com">contact.rdmstudios@gmail.com</a></p>
     <nav aria-label="Pie"><a href="#quienes-somos">Quiénes somos</a><a href="#que-hacemos">Qué hacemos</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a><a href="privacidad.html">Privacidad y aviso legal</a></nav>
   </div>
 </footer>

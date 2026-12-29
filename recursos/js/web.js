@@ -29,6 +29,7 @@
   function entradaHero(punto) {
     const tl = gsap.timeline({ onComplete: () => ScrollTrigger.refresh() });
     tl.from('.titular .sube', { yPercent: 105, duration: .95, ease: 'expo.out', stagger: .09 }, 0)
+      .from('.piezas i', { scale: 0, duration: .7, ease: 'back.out(1.8)', stagger: .05 }, .6)
       .from('.hero-texto > *', { y: 26, opacity: 0, duration: .8, ease: 'power3.out', stagger: .08 }, .3)
       .from('.escena .ventana', { y: 110, opacity: 0, duration: 1.1, ease: 'expo.out' }, .22)
       .from('.pie-escena', { opacity: 0, duration: .6 }, 1);
@@ -36,11 +37,57 @@
     // La web antigua se borra sola una vez; después manda quien visita
     const d = { v: 100 }, rango = $('input', comparadorHero);
     let suelto = false;
-    rango.addEventListener('pointerdown', () => { suelto = true; }, { once: true });
-    rango.addEventListener('keydown', () => { suelto = true; }, { once: true });
+    const mover = () => { if (!suelto) { rango.value = d.v; comparadorHero.style.setProperty('--x', d.v + '%'); } };
+    ['pointerdown', 'keydown'].forEach(t => rango.addEventListener(t, () => { suelto = true; }, { once: true }));
     comparadorHero.style.setProperty('--x', '100%');
-    tl.to(d, { v: +comparadorHero.dataset.inicio, duration: 1.5, ease: 'power3.inOut', onUpdate() { if (!suelto) { rango.value = d.v; comparadorHero.style.setProperty('--x', d.v + '%'); } } }, .95)
-      .from('.hero-tel', { yPercent: 40, opacity: 0, rotate: 8, duration: .9, ease: 'back.out(1.5)' }, 1.75);
+    tl.to(d, { v: +comparadorHero.dataset.inicio, duration: 1.5, ease: 'power3.inOut', onUpdate: mover }, .95)
+      .from('.hero-tel', { yPercent: 40, opacity: 0, rotate: 8, duration: .9, ease: 'back.out(1.5)' }, 1.75)
+      .add(() => portadaViva(d, mover), 2.7);
+  }
+
+  /* ---------- Movimiento de la portada una vez cargada ---------- */
+  function portadaViva(d, mover) {
+    const vivas = [], linea = $('.titular .fina .sube');
+    // 1. La comparación va y viene sola hasta que alguien la toca
+    vivas.push(gsap.to(d, { v: 72, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1, repeatDelay: .9, onUpdate: mover }));
+    // 2. El teléfono flota
+    vivas.push(gsap.to('.hero-tel', { yPercent: -5, rotate: -1.5, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+    // 3. Una onda recorre «Tu web, todavía no»: de letra fina a gruesa, como el logo
+    const letras = [];
+    [...linea.childNodes].filter(n => n.nodeType === 3).forEach(n => {
+      const trozo = document.createDocumentFragment(), voz = document.createElement('span');
+      voz.className = 'sr'; voz.textContent = n.textContent; trozo.append(voz);
+      n.textContent.split(/(\s+)/).forEach(w => {
+        if (!w.trim()) { if (w) trozo.append(' '); return; }
+        const p = document.createElement('span'); p.className = 'pal'; p.setAttribute('aria-hidden', 'true');
+        [...w].forEach(x => { const l = document.createElement('span'); l.className = 'let'; l.textContent = x; p.append(l); letras.push(l); });
+        trozo.append(p);
+      });
+      n.replaceWith(trozo);
+    });
+    const onda = gsap.timeline({ repeat: -1, repeatDelay: 1.6 });
+    onda.to(letras, { keyframes: [{ fontWeight: 900, duration: .45, ease: 'sine.out' }, { fontWeight: 300, duration: .7, ease: 'sine.inOut' }], stagger: .075 })
+      .to('.titular .punto', { keyframes: [{ y: '-.55em', duration: .28, ease: 'power2.out' }, { y: 0, duration: .5, ease: 'bounce.out' }] }, '-=.75');
+    vivas.push(onda);
+    // 4. Las piezas del logo se deslizan a los huecos libres
+    const piezas = $$('.piezas i');
+    if (piezas.length && piezas[0].offsetParent) {
+      const pos = piezas.map((_, i) => i), giro = piezas.map(() => 0); let ultima = -1;
+      vivas.push(gsap.timeline({ repeat: -1 }).to({}, { duration: .72, onComplete() {
+        const libres = [...Array(10).keys()].filter(c => !pos.includes(c)), ops = [];
+        libres.forEach(l => pos.forEach((c, i) => { if (i !== ultima && ((Math.floor(l / 5) === Math.floor(c / 5) && Math.abs(l - c) === 1) || Math.abs(l - c) === 5)) ops.push([i, l]); }));
+        if (!ops.length) { ultima = -1; return; }
+        const [i, l] = ops[Math.floor(Math.random() * ops.length)];
+        pos[i] = l; ultima = i; giro[i] += 90;
+        gsap.to(piezas[i], { xPercent: (l % 5 - i % 5) * 100, yPercent: (Math.floor(l / 5) - Math.floor(i / 5)) * 100, rotate: giro[i], duration: .62, ease: 'power3.inOut' });
+      } }));
+    }
+    // Se para fuera de la pantalla o con el botón
+    const boton = $('.pausa'); let pausado = false, visible = true;
+    const aplicar = () => vivas.forEach(a => a.paused(pausado || !visible));
+    boton.hidden = false;
+    boton.addEventListener('click', () => { pausado = !pausado; boton.textContent = pausado ? 'Reanudar movimiento' : 'Pausar movimiento'; aplicar(); });
+    new IntersectionObserver(e => { visible = e[0].isIntersecting; aplicar(); }).observe($('.hero'));
   }
 
   function intro() {
@@ -164,13 +211,12 @@
       $$('[data-modo]', visor).forEach(b => b.setAttribute('aria-pressed', b.dataset.modo === m));
       $$('.v-panel', visor).forEach(p => { p.hidden = !p.classList.contains('v-' + m); });
     };
-    const imagen = (sel, src, alt, w, h) => { const i = $(sel, visor); i.src = src; i.alt = alt; i.width = w; i.height = h; };
+    const imagen = (sel, src, alt, w, h) => { const i = $(sel, visor); i.src = src; i.alt = alt; if (w) { i.width = w; i.height = h; } };
     const cargar = n => {
       actual = (n + fichas.length) % fichas.length;
       const f = fichas[actual], k = f.dataset.clave, base = 'recursos/img/' + k, nombre = $('h3', f).textContent.trim();
-      const g = $('.larga img', f), t = $('.telefono img', f);
-      imagen('.v-ordenador img', base + '-larga.webp', `${nombre}: página de inicio completa en ordenador`, g.getAttribute('width'), g.getAttribute('height'));
-      imagen('.v-movil img', base + '-movil.webp', `${nombre}: página de inicio completa en móvil`, t.getAttribute('width'), t.getAttribute('height'));
+            imagen('.v-ordenador img', base + '-larga.webp', `${nombre}: página de inicio completa en ordenador`);
+      imagen('.v-movil img', base + '-movil.webp', `${nombre}: página de inicio completa en móvil`);
       imagen('.v-despues', base + '-larga.webp', `${nombre}: web nueva`, 1200, 750);
       imagen('.v-antes', base + '-antes.webp', `${nombre}: web antigua inventada`, 1200, 750);
       $('#v-titulo').textContent = nombre;
@@ -213,12 +259,10 @@
   /* ---------- Datos de contacto ---------- */
   const correoOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const correo = correoOk.test(C.correo || '') ? C.correo.trim() : '';
-  const wa = String(C.whatsapp || '').replace(/\D/g, '');
   const enlace = (href, txt) => { const a = document.createElement('a'); a.href = href; a.textContent = txt; return a; };
   $$('[data-dato]').forEach(e => {
     const d = e.dataset.dato; let a;
     if (d === 'correo' && correo) a = enlace('mailto:' + correo, correo);
-    if (d === 'whatsapp' && wa) { a = enlace('https://wa.me/' + wa, 'Escríbenos por WhatsApp'); a.target = '_blank'; a.rel = 'noopener'; }
     if (['nombre', 'nif', 'direccion'].includes(d) && C.titular && C.titular[d]) a = document.createTextNode(C.titular[d]);
     if (a) e.replaceChildren(a);
     else { const s = document.createElement('span'); s.className = 'pendiente'; s.textContent = e.textContent; e.replaceChildren(s); }
@@ -253,6 +297,7 @@
 
     const datos = () => ({ 'Qué necesita': ($('[name=necesidad]:checked', form) || {}).value || '', Nombre: valor('nombre'), Negocio: valor('negocio'), Correo: valor('correo'), 'Teléfono': valor('telefono'), 'Web actual': valor('web'), Mensaje: valor('mensaje') });
     const enTexto = () => Object.entries(datos()).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n');
+    const enlaceCorreo = () => `mailto:${correo}?subject=${encodeURIComponent('Consulta desde la web: ' + valor('negocio'))}&body=${encodeURIComponent(enTexto())}`;
     const mostrar = (titulo, texto, bien) => {
       aviso.className = 'ancho aviso' + (bien ? ' bien' : '');
       const t = document.createElement('strong'); t.textContent = titulo;
@@ -268,8 +313,7 @@
           copia.textContent = ok ? 'Mensaje copiado' : 'No se ha podido copiar';
         });
         ac.append(copia);
-        if (correo) ac.append(enlace(`mailto:${correo}?subject=${encodeURIComponent('Consulta desde la web')}&body=${encodeURIComponent(enTexto())}`, 'Enviarlo por correo'));
-        if (wa) { const a = enlace(`https://wa.me/${wa}?text=${encodeURIComponent(enTexto())}`, 'Enviarlo por WhatsApp'); a.target = '_blank'; a.rel = 'noopener'; ac.append(a); }
+        if (correo) ac.append(enlace(enlaceCorreo(), 'Abrir mi correo'));
         aviso.append(ac);
       }
       aviso.focus({ preventScroll: true });
@@ -282,8 +326,14 @@
       aviso.replaceChildren(); aviso.className = 'ancho aviso';
       const malos = Object.keys(reglas).filter(n => !validar(n));
       if (malos.length) { $(`[name="${malos[0]}"]`, form).focus(); return; }
-      const otra = correo || wa ? 'También puedes mandarlo por otra vía:' : 'Puedes copiarlo para no perderlo.';
+      const otra = correo ? 'También puedes mandarlo por otra vía:' : 'Puedes copiarlo para no perderlo.';
       const destino = ((C.formulario || {}).destino || '').trim();
+      if (!destino && correo) {
+        // Sin servicio de envío: el mensaje sale desde el correo de quien escribe, y se dice claramente
+        location.href = enlaceCorreo();
+        mostrar('Falta un paso: envíalo desde tu correo', `Hemos preparado un mensaje para ${correo} con lo que has escrito. Si no se ha abierto tu correo, usa una de estas opciones:`);
+        return;
+      }
       if (!destino) { mostrar('Tu mensaje no se ha enviado', 'El formulario todavía no está conectado a ningún correo. ' + otra); return; }
       const cuerpo = new FormData();
       Object.entries(datos()).forEach(([k, v]) => { if (v) cuerpo.append(k, v); });
@@ -314,23 +364,19 @@
     return ws.map((w, i) => { const s = document.createElement('span'); if (clase) { s.className = clase; const d = document.createElement('span'); d.textContent = w; s.append(d); } else s.textContent = w; el.append(s, i < ws.length - 1 ? ' ' : ''); return clase ? s.firstChild : s; });
   };
   $$('[data-titular]').forEach(t => gsap.from(partir(t, 'palabra'), { yPercent: 115, duration: .9, ease: 'expo.out', stagger: .035, scrollTrigger: { trigger: t, start: 'top 86%' } }));
-  $$('[data-tinta]').forEach(t => gsap.fromTo(partir(t), { opacity: .16 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: t, start: 'top 78%', end: 'bottom 48%', scrub: .4 } }));
+  $$('[data-tinta]').forEach(t => gsap.fromTo(partir(t), { opacity: .16 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: t, start: 'top 92%', end: 'top 64%', scrub: .2 } }));
 
   // Las tres personas suben desde el suelo y luego les llega la cabeza
   gsap.timeline({ scrollTrigger: { trigger: '.trio', start: 'top 78%' } })
     .from('.trio .cuerpo', { y: 480, duration: 1, ease: 'expo.out', stagger: .1 })
     .from('.trio .cabeza', { y: -260, opacity: 0, duration: .8, ease: 'bounce.out', stagger: .12 }, .35);
-  gsap.from('.arcos .arco', { clipPath: 'inset(100% 0 0 0)', duration: .9, ease: 'expo.out', stagger: .07, clearProps: 'clipPath', scrollTrigger: { trigger: '.arcos', start: 'top 84%' } });
-  gsap.from('.arcos .arco svg', { yPercent: 60, duration: .8, ease: 'back.out(1.6)', stagger: .07, delay: .2, scrollTrigger: { trigger: '.arcos', start: 'top 84%' } });
   gsap.from('.ciguena', { x: 260, y: -160, rotate: 18, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.alcala-cab', start: 'top 60%' } });
   gsap.from('.serv', { y: 90, duration: .9, ease: 'expo.out', stagger: .08, clearProps: 'transform', scrollTrigger: { trigger: '.servicios', start: 'top 88%' } });
   gsap.to('.via i', { top: '100%', ease: 'none', scrollTrigger: { trigger: '.pasos', start: 'top 52%', end: 'bottom 60%', scrub: .3 } });
 
   // Profundidad en la portada y en las fichas
   gsap.to('.hero-tel', { y: -46, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .5 } });
-  $$('.proy').forEach(p => {
-    gsap.from($('.marco', p), { clipPath: 'inset(16% 9% 0% 9% round 28px)', y: 60, ease: 'none', scrollTrigger: { trigger: p, start: 'top 100%', end: 'top 48%', scrub: .4 } });
-  });
+  gsap.from('.proy', { y: 60, opacity: 0, duration: .7, ease: 'power3.out', stagger: .06, clearProps: 'all', scrollTrigger: { trigger: '.galeria', start: 'top 90%' } });
 
   // Cierre: las letras del logo suben y el punto cae
   gsap.timeline({ scrollTrigger: { trigger: '.pie-logo', start: 'top 88%' } })
@@ -338,7 +384,7 @@
     .from('.pie-logo .lg-punto', { y: -420, duration: 1.1, ease: 'bounce.out' }, .35);
 
   const empezar = () => {
-    if (raiz.classList.contains('con-intro') && TIPOS.length && scrollY < 50) intro();
+    if (raiz.classList.contains('con-intro') && TIPOS.length) { scrollTo({ top: 0, behavior: 'instant' }); intro(); }
     else { raiz.classList.remove('con-intro'); if (scrollY < innerHeight * .6) entradaHero(false); }
   };
   // Se espera a la letra de la web para medir bien el titular, nunca más de un segundo
