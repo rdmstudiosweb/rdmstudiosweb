@@ -149,7 +149,7 @@ main:focus{outline:none}
 @keyframes gl-salta{50%{transform:translate(.03em,-.02em) skewX(-4deg)}}
 @keyframes gl-corte{33%{clip-path:inset(34% 0 38% 0)}66%{clip-path:inset(76% 0 4% 0)}100%{clip-path:inset(4% 0 80% 0)}}
 .cab .gl{display:inline-block}.cab .gl-capa{top:50%;bottom:auto;margin-top:-.52em;transform-origin:0 50%}.boton-cab .gl{--gl1:#A9AFFB;--gl2:#A9AFFB}
-.gl-libre{overflow:visible}.proceso .gl{--gl1:#A9AFFB;--gl2:#5964FF}
+.gl-libre{overflow:visible}.alcala .gl,.proceso .gl{--gl1:#A9AFFB;--gl2:#5964FF}
 
 /* Declaración */
 .declaracion{padding:var(--sec) var(--margen)}
