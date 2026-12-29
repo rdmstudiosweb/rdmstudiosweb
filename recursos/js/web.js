@@ -293,9 +293,10 @@
       correo: v => !v ? 'Escribe un correo para poder responderte.' : correoOk.test(v) ? '' : 'Revisa el correo. Debe tener esta forma: nombre@ejemplo.es',
       telefono: v => !v || (/^[+\d\s().-]+$/.test(v) && v.replace(/\D/g, '').length >= 9) ? '' : 'Revisa el teléfono: faltan cifras o hay algún carácter que sobra.',
       web: v => !v || /^(https?:\/\/)?[^\s/.]+(\.[^\s/.]+)+(\/\S*)?$/i.test(v) ? '' : 'Revisa la dirección. Por ejemplo: www.tunegocio.es',
-      mensaje: v => v.length >= 10 ? '' : 'Cuéntanos un poco más, con una frase nos vale.'
+      mensaje: v => v.length >= 10 ? '' : 'Cuéntanos un poco más, con una frase nos vale.',
+      privacidad: () => form.elements.privacidad.checked ? '' : 'Marca la casilla para poder enviarlo.'
     };
-    const valor = n => n === 'necesidad' ? '' : form.elements[n].value.trim();
+    const valor = n => n === 'necesidad' || n === 'privacidad' ? '' : form.elements[n].value.trim();
     const validar = n => error(n, reglas[n](valor(n)));
     form.addEventListener('focusout', e => { const n = e.target.name; if (reglas[n] && n !== 'necesidad' && valor(n)) validar(n); });
     form.addEventListener('input', e => { const n = e.target.name; if (reglas[n] && $('#e-' + n).textContent) validar(n); });
@@ -340,19 +341,27 @@
         return;
       }
       if (!destino) { mostrar('Tu mensaje no se ha enviado', 'El formulario todavía no está conectado a ningún correo. ' + otra); return; }
+      // FormSubmit descarta en silencio lo que trae la trampa rellena: aquí no se envía ni se dice que ha llegado
+      if (form.elements._honey.value) { mostrar('Tu mensaje no se ha enviado', 'Parece un envío automático. ' + otra); return; }
       const cuerpo = new FormData();
-      Object.entries(datos()).forEach(([k, v]) => { if (v) cuerpo.append(k, v); });
-      // «email» es el nombre que usan los servicios de formularios para poder responder
-      cuerpo.append('email', valor('correo'));
-      if (form.elements.apellido2.value) cuerpo.append('_gotcha', form.elements.apellido2.value);
+      cuerpo.append('_subject', 'Consulta desde la web: ' + valor('negocio'));
+      // «email» es el nombre que usa FormSubmit para que podáis pulsar «Responder»
+      Object.entries(datos()).forEach(([k, v]) => cuerpo.append(k === 'Correo' ? 'email' : k, v || 'No indicado'));
+      cuerpo.append('Política de privacidad', 'Aceptada');
+      cuerpo.append('_honey', '');
       Object.entries((C.formulario || {}).camposExtra || {}).forEach(([k, v]) => cuerpo.append(k, v));
       enviando = true; boton.setAttribute('aria-disabled', 'true'); textoBoton.textContent = 'Enviando…';
-      const corte = new AbortController(), reloj = setTimeout(() => corte.abort(), 15000);
+      const corte = new AbortController(), reloj = setTimeout(() => corte.abort(), 20000);
       try {
         const r = await fetch(destino, { method: 'POST', body: cuerpo, headers: { Accept: 'application/json' }, signal: corte.signal });
-        if (!r.ok) throw new Error('Respuesta ' + r.status);
+        // FormSubmit puede contestar 200 y aun así no aceptarlo: solo vale si dice «success»
+        const res = await r.json().catch(() => null);
+        if (!r.ok || !res || String(res.success) !== 'true') throw new Error('No aceptado');
         form.reset(); mostrar('Mensaje enviado', 'Gracias. Miramos tu caso y te respondemos al correo que nos has dejado.', true);
-      } catch { mostrar('Tu mensaje no se ha enviado', 'No hemos podido conectar con el servidor. Lo que has escrito sigue aquí: prueba otra vez en un momento. ' + otra); }
+      } catch (e) {
+        if (e.name === 'AbortError') mostrar('No sabemos si ha llegado', 'El servidor tarda demasiado en contestar. Lo que has escrito sigue aquí. ' + otra);
+        else mostrar('Tu mensaje no se ha enviado', 'El servicio de envío no lo ha aceptado o no hay conexión. Lo que has escrito sigue aquí: prueba otra vez en un momento. ' + otra);
+      }
       finally { clearTimeout(reloj); enviando = false; boton.removeAttribute('aria-disabled'); textoBoton.textContent = 'Enviar mensaje'; }
     });
   }

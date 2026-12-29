@@ -31,7 +31,7 @@ window.RDM_RITMO = (() => {
           if (++n <= 0) return;
           if (ms > 25) tarde++;
           if (n < 45) return;
-          if (tarde > 4 && nitidez > .6) { nitidez = Math.max(.6, nitidez * .8); alBajar(); n = -10; } else n = 0;
+          if (tarde > 4 && nitidez > .7) { nitidez = Math.max(.7, nitidez * .8); alBajar(); n = -10; } else n = 0;
           tarde = 0;
         }
       };

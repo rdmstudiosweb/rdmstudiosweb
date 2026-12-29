@@ -9,8 +9,13 @@ Todo está en `config.js`:
 | Dato | Para qué sirve |
 | --- | --- |
 | `correo` | Aparece en Contacto y recibe los mensajes |
-| `formulario.destino` | Dirección que recibe los mensajes. Sin ella, el formulario abre el correo del visitante con el mensaje escrito |
-| `formulario.camposExtra` | Claves que pida el servicio de formularios |
+| `formulario.destino` | Dirección de FormSubmit que reenvía los mensajes a vuestro correo. Sin ella, el formulario abre el correo del visitante con el mensaje escrito |
+| `formulario.camposExtra` | Opciones de FormSubmit. No lleva claves |
+
+## Formulario
+Los mensajes llegan a `contact.rdmstudios@gmail.com` con FormSubmit, gratis y sin cuenta. El primer envío manda a ese correo un enlace de activación: hasta que lo pulséis, la web avisa de que el mensaje no se ha enviado. Mirad también en spam.
+
+Antes de publicar, completad el titular en `privacidad.html` (nombre legal, NIF y dirección).
 
 ## Publicarla
 Subid todo menos `fuentes/`, `brand/`, `LEEME.md` y la carpeta oculta `.git`. Las direcciones de `index.html`, `robots.txt` y `sitemap.xml` ya apuntan a `https://rdm.studio/`.

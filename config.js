@@ -7,11 +7,11 @@ window.RDM_CONFIG = {
   correo: 'contact.rdmstudios@gmail.com',
 
   formulario: {
-    // Dirección que recibe los mensajes por POST y responde con un código 2xx si los acepta.
-    // Sirve un servicio de formularios (Formspree, Web3Forms, Basin...) o un servidor propio.
-    // Mientras esté vacía, el formulario abre el correo del visitante con el mensaje ya escrito.
-    destino: '',
-    // Campos que pida el servicio. Ejemplo para Web3Forms: { access_key: 'la-clave' }
-    camposExtra: {}
+    // FormSubmit (gratis, sin cuenta ni claves) reenvía cada mensaje a este correo.
+    // La primera vez manda un correo de activación: hay que pulsar su enlace para empezar a recibir.
+    // Si se deja vacía, el formulario abre el correo del visitante con el mensaje ya escrito.
+    destino: 'https://formsubmit.co/ajax/contact.rdmstudios@gmail.com',
+    // Opciones de FormSubmit: formato del correo y web a la que pertenece el formulario
+    camposExtra: { _template: 'table', _url: 'https://rdm.studio/' }
   }
 };
