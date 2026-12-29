@@ -146,9 +146,10 @@
   const subirWebs = () => { dibujarWebs(); [vieja, nueva].forEach((c, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, c); }); };
   gl.enable(gl.DEPTH_TEST);
 
+  const ritmo = window.RDM_RITMO, vigia = ritmo.vigilar(() => medir());
   let fase = -1.3, extra = 0, inercia = 0, tiempo = 0, antes = 0, id = 0, visible = false, pausado = false, agarre = null, ancho = 0, alto = 0;
   // El tamaño se mide solo cuando cambia, no en cada fotograma
-  const medir = () => { const d = Math.min(devicePixelRatio || 1, 1.5); ancho = Math.round(lienzo.clientWidth * d); alto = Math.round(lienzo.clientHeight * d); };
+  const medir = () => { const d = vigia.densidad; ancho = Math.round(lienzo.clientWidth * d); alto = Math.round(lienzo.clientHeight * d); };
   function pintar() {
     const w = ancho, h = alto;
     if (!w || !h) return;
@@ -162,14 +163,14 @@
     gl.drawArrays(gl.TRIANGLES, 0, total);
   }
   function bucle(t) {
-    const dt = Math.min(.05, (t - antes) / 1000 || 0); antes = t;
-    if (!agarre) { fase += dt * .62; extra += inercia; inercia *= .94; }
-    tiempo += dt; pintar();
+    const dt = Math.min(.05, (t - antes) / 1000 || 0); vigia.fotograma(t - antes); antes = t;
+    if (agarre === null) { fase += dt * .62; extra += inercia; inercia *= .94; }
+    tiempo += dt; if (!ritmo.deprisa) pintar();
     id = requestAnimationFrame(bucle);
   }
   const aplicar = () => {
     cancelAnimationFrame(id); id = 0;
-    if (visible && !pausado && !quieto) { antes = performance.now(); id = requestAnimationFrame(bucle); } else pintar();
+    if (visible && !pausado && !quieto) { vigia.empezar(); antes = performance.now(); id = requestAnimationFrame(bucle); } else pintar();
   };
   subirWebs(); medir(); pintar();
   if (document.fonts) Promise.all([document.fonts.load('20px G1', 'WEB'), document.fonts.load('900 70px Outfit'), document.fonts.load('300 70px Outfit')]).then(() => { subirWebs(); pintar(); }, () => {});

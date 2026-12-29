@@ -121,8 +121,9 @@
   guion.onload = () => { foto.onload = () => { colgar(foto); listo = true; aplicar(); }; foto.onerror = volver; foto.src = window.RDM_CERVANTES; };
   gl.enable(gl.DEPTH_TEST);
 
+  const ritmo = window.RDM_RITMO, vigia = ritmo.vigilar(() => medir());
   let tiempo = 0, antes = 0, id = 0, visible = false, pausado = false, ancho = 0, alto = 0, giro = 0, empuje = 0, altura = scrollY;
-  const medir = () => { const d = Math.min(devicePixelRatio || 1, 1.5); ancho = Math.round(lienzo.clientWidth * d); alto = Math.round(lienzo.clientHeight * d); };
+  const medir = () => { const d = vigia.densidad; ancho = Math.round(lienzo.clientWidth * d); alto = Math.round(lienzo.clientHeight * d); };
   function pintar() {
     if (!listo || !ancho || !alto) return;
     if (lienzo.width !== ancho || lienzo.height !== alto) { lienzo.width = ancho; lienzo.height = alto; }
@@ -132,15 +133,16 @@
     gl.drawArrays(gl.TRIANGLES, 0, total);
   }
   function bucle(t) {
-    const dt = Math.min(.05, (t - antes) / 1000 || 0); antes = t; tiempo += dt;
+    const dt = Math.min(.05, (t - antes) / 1000 || 0); vigia.fotograma(t - antes); antes = t; tiempo += dt;
     giro += dt * (.72 + empuje); empuje *= Math.exp(-dt * 2.2);
-    pintar(); id = requestAnimationFrame(bucle);
+    if (!ritmo.deprisa) pintar();
+    id = requestAnimationFrame(bucle);
   }
   // Cuanto más rápido se baja o se sube, más rápido gira; luego se va frenando
   addEventListener('scroll', () => { const y = scrollY; if (visible) empuje = Math.min(11, empuje + Math.abs(y - altura) * .012); altura = y; }, { passive: true });
   const aplicar = () => {
     cancelAnimationFrame(id); id = 0;
-    if (visible && !pausado && !quieto) { antes = performance.now(); id = requestAnimationFrame(bucle); } else pintar();
+    if (visible && !pausado && !quieto) { vigia.empezar(); antes = performance.now(); id = requestAnimationFrame(bucle); } else pintar();
   };
   new IntersectionObserver(e => { visible = e[0].isIntersecting; aplicar(); }).observe(lienzo);
   new ResizeObserver(() => { medir(); if (!id) pintar(); }).observe(lienzo);

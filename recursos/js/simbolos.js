@@ -45,8 +45,9 @@
   const U = k => gl.getUniformLocation(prog, k), uA = U('a'), uO = U('o'), uE = U('e');
   gl.enable(gl.DEPTH_TEST);
 
+  const ritmo = window.RDM_RITMO, vigia = ritmo.vigilar(() => medir());
   let tiempo = 0, antes = 0, id = 0, visible = false, pausado = false, ancho = 0, alto = 0;
-  const medir = () => { const d = Math.min(devicePixelRatio || 1, 1.5); ancho = Math.round(lienzo.clientWidth * d); alto = Math.round(lienzo.clientHeight * d); };
+  const medir = () => { const d = vigia.densidad; ancho = Math.round(lienzo.clientWidth * d); alto = Math.round(lienzo.clientHeight * d); };
   function pintar() {
     const w = ancho, h = alto;
     if (!w || !h) return;
@@ -62,10 +63,10 @@
       gl.drawArrays(gl.TRIANGLES, ...tramos[media % 2]);
     }
   }
-  function bucle(t) { tiempo += Math.min(.05, (t - antes) / 1000 || 0); antes = t; pintar(); id = requestAnimationFrame(bucle); }
+  function bucle(t) { tiempo += Math.min(.05, (t - antes) / 1000 || 0); vigia.fotograma(t - antes); antes = t; if (!ritmo.deprisa) pintar(); id = requestAnimationFrame(bucle); }
   const aplicar = () => {
     cancelAnimationFrame(id); id = 0;
-    if (visible && !pausado && !quieto) { antes = performance.now(); id = requestAnimationFrame(bucle); } else pintar();
+    if (visible && !pausado && !quieto) { vigia.empezar(); antes = performance.now(); id = requestAnimationFrame(bucle); } else pintar();
   };
   new IntersectionObserver(e => { visible = e[0].isIntersecting; aplicar(); }).observe(lienzo);
   new ResizeObserver(() => { medir(); if (!id) pintar(); }).observe(lienzo);

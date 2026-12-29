@@ -7,6 +7,7 @@
   const raiz = document.documentElement;
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const conGsap = !!(window.gsap && window.ScrollTrigger) && !quieto;
+  const ritmo = window.RDM_RITMO;
   const TIPOS = window.RDM_TIPOS || [];
   const logoReal = $('.cab-logo svg') ? $('.cab-logo svg').innerHTML : '';
 
@@ -105,7 +106,8 @@
     vivas.push(onda);
     // Se para fuera de la pantalla o con el botón
     const boton = $('.pausa'); let pausado = false, visible = true;
-    const aplicar = () => vivas.forEach(a => a.paused(pausado || !visible));
+    const aplicar = () => vivas.forEach(a => a.paused(pausado || !visible || ritmo.deprisa));
+    document.addEventListener('rdm:deprisa', aplicar);
     boton.hidden = false;
     boton.addEventListener('click', () => { pausado = !pausado; boton.textContent = pausado ? 'Reanudar movimiento' : 'Pausar movimiento'; aplicar(); document.dispatchEvent(new CustomEvent('rdm:pausa', { detail: pausado })); });
     new IntersectionObserver(e => { visible = e[0].isIntersecting; aplicar(); }).observe($('.hero'));
@@ -186,8 +188,10 @@
       const si = a.getAttribute('href') === '#' + id;
       a.classList.toggle('aqui', si); si ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current');
     });
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) marcar(e.target.id); }), { rootMargin: '-45% 0px -54% 0px' });
-    apartados.forEach(s => io.observe(s));
+    const aQuien = s => { while (s && !apartados.includes(s)) s = s.previousElementSibling; return s ? s.id : apartados[0].id; };
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) ritmo.cuandoFrene('menu', () => marcar(aQuien(e.target))); }), { rootMargin: '-45% 0px -54% 0px' });
+    // Las secciones sin enlace en el menú cuentan como la anterior
+    $$('main > section').forEach(s => io.observe(s));
   }
 
   /* ---------- Servicios ---------- */
@@ -205,10 +209,12 @@
     const vistos = new Set();
     const io = new IntersectionObserver(es => {
       es.forEach(e => vistos[e.isIntersecting ? 'add' : 'delete'](e.target));
-      const n = Math.max(1, vistos.size);
-      lienzo.dataset.paso = n;
-      $('.proceso').classList.toggle('aceptado', n === pasos.length);
-      pasos.forEach((p, i) => p.classList.toggle('activo', i === n - 1));
+      ritmo.cuandoFrene('proceso', () => {
+        const n = Math.max(1, vistos.size);
+        lienzo.dataset.paso = n;
+        $('.proceso').classList.toggle('aceptado', n === pasos.length);
+        pasos.forEach((p, i) => p.classList.toggle('activo', i === n - 1));
+      });
     }, { rootMargin: matchMedia('(max-width:999px)').matches ? '99999px 0px -29% 0px' : '99999px 0px -47% 0px' });
     pasos.forEach(p => io.observe(p));
   }

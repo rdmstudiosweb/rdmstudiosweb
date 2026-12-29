@@ -20,6 +20,7 @@ Subid todo menos `fuentes/`, `brand/`, `LEEME.md` y la carpeta oculta `.git`. La
 - `recursos/`: estilos, comportamiento, letra e imágenes de la web.
 - `recursos/js/ordenador.js`: el ordenador antiguo en 3D de la portada. No usa librerías ni imágenes.
 - `recursos/js/cuadro.js`: en la sección de Alcalá sale al azar, en cada carga, la cigüeña o Cervantes. `cervantes.js` lleva dentro el retrato, atribuido a Juan de Jáuregui (hacia 1600).
+- `recursos/js/ritmo.js`: fluidez. Aplaza lo que no se ve al bajar muy deprisa y baja la resolución del 3D en los equipos que no llegan.
 - `recursos/js/simbolos.js`: los «?» y «$» de píxeles que giran junto a las preguntas.
 - `fuentes/conceptos/`: las seis webs inventadas de los ejemplos y sus versiones antiguas, en HTML editable.
 
