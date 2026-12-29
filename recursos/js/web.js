@@ -27,6 +27,7 @@
 
   /* ---------- Glitch: una palabra salta por letras de webs antiguas y vuelve a la suya ---------- */
   const GLITCH = ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'];
+  const anchos = {}; // lo que ocupa cada texto en cada letra se mide una sola vez
   function prepararGlitch(el, encajar) {
     if (document.fonts) GLITCH.forEach(g => document.fonts.load('40px ' + g, 'Tu web'));
     const texto = el.textContent.trim(), base = document.createElement('span'), capa = document.createElement('span');
@@ -40,9 +41,16 @@
       let i = 0; el.classList.add('gl-va');
       const paso = () => {
         if (i === orden.length) { el.classList.remove('gl-va'); ocupado = false; return; }
-        capa.style.fontFamily = orden[i++]; capa.style.fontSize = cuerpo + 'px';
-        if (encajar) capa.style.scale = Math.min(1.15, ancho / capa.offsetWidth) + ' 1'; // en textos pequeños se estrecha, no se encoge
-        else capa.style.fontSize = Math.min(cuerpo * .92, cuerpo * ancho / capa.offsetWidth) + 'px';
+        const letra = orden[i++], clave = letra + texto;
+        capa.style.fontFamily = letra;
+        let mide = anchos[clave];
+        if (!mide) {
+          capa.style.fontSize = cuerpo + 'px'; mide = capa.offsetWidth / cuerpo;
+          if (document.fonts.check('40px ' + letra, texto)) anchos[clave] = mide;
+        }
+        mide *= cuerpo;
+        if (encajar) { capa.style.fontSize = cuerpo + 'px'; capa.style.scale = Math.min(1.15, ancho / mide) + ' 1'; } // en textos pequeños se estrecha, no se encoge
+        else capa.style.fontSize = Math.min(cuerpo * .92, cuerpo * ancho / mide) + 'px';
         gsap.delayedCall(.085, paso);
       };
       paso();
@@ -66,7 +74,8 @@
     tl.from('.titular .sube', { yPercent: 105, duration: .95, ease: 'expo.out', stagger: .09 }, 0)
       .from('.piezas i', { scale: 0, duration: .7, ease: 'back.out(1.8)', stagger: { each: .04, from: 'random' } }, .45)
       .from('.hero-texto > *', { y: 26, opacity: 0, duration: .8, ease: 'power3.out', stagger: .08 }, .3);
-    tl.from('.hero-pc', { scale: .4, opacity: 0, duration: .9, ease: 'back.out(1.5)', transformOrigin: '50% 90%' }, .35);
+    tl.from('.hero-pc', { scale: .4, opacity: 0, duration: .9, ease: 'back.out(1.5)', transformOrigin: '50% 90%' }, .35)
+      .from('.ventanas .v', { scale: .7, opacity: 0, duration: .32, ease: 'back.out(2)', stagger: .16 }, .8);
     if (!punto) tl.from('.titular .punto', { scale: 0, duration: .6, ease: 'back.out(3)' }, .75);
     tl.add(portadaViva, 1.6);
   }
@@ -92,7 +101,7 @@
     primeras[0].before(vieja); vieja.append(primeras[0], ' ', primeras[1]);
     const fallar = prepararGlitch(vieja);
     const onda = gsap.timeline({ repeat: -1, repeatDelay: 1.4 });
-    onda.add(fallar, .3).to(letras, { keyframes: [{ fontWeight: 900, duration: .45, ease: 'sine.out' }, { fontWeight: 300, duration: .7, ease: 'sine.inOut' }], stagger: .075 }, 1.5)
+    onda.add(fallar, .3).to(letras, { keyframes: [{ fontWeight: 900, duration: .45, ease: 'sine.out', snap: { fontWeight: 50 } }, { fontWeight: 300, duration: .7, ease: 'sine.inOut', snap: { fontWeight: 50 } }], stagger: .075 }, 1.5)
       .to('.titular .punto', { keyframes: [{ y: '-.55em', duration: .28, ease: 'power2.out' }, { y: 0, duration: .5, ease: 'bounce.out' }] }, '-=.75');
     vivas.push(onda);
     // 2. Las piezas del logo se deslizan a los huecos libres
@@ -221,9 +230,10 @@
   /* ---------- Los tres miran al puntero ---------- */
   const trio = $('.trio');
   if (trio && !quieto && matchMedia('(hover:hover)').matches) {
-    let pendiente = false;
+    let pendiente = false, seVe = false;
+    new IntersectionObserver(e => { seVe = e[0].isIntersecting; trio.classList.toggle('viva', seVe); }).observe(trio);
     addEventListener('pointermove', e => {
-      if (pendiente) return; pendiente = true;
+      if (pendiente || !seVe) return; pendiente = true;
       requestAnimationFrame(() => {
         pendiente = false;
         $$('.persona', trio).forEach(p => {
@@ -235,6 +245,25 @@
       });
     }, { passive: true });
   }
+
+  /* ---------- Ventanas de la portada: la web antigua pide ayuda ---------- */
+  const vent = $('.ventanas');
+  if (vent) {
+    const dice = $('.v-dice', vent), EXCUSAS = ['Eso mismo dijiste en 2014.', 'Y en 2019 también.', 'Tus clientes ya están mirando otra web.', 'Vale, pero yo no me cierro sola.'];
+    let n = 0;
+    $('.v-luego', vent).addEventListener('click', () => {
+      dice.textContent = EXCUSAS[n++ % EXCUSAS.length];
+      if (!quieto) $('.v-frente', vent).animate([{ transform: 'none' }, { transform: 'translate(-9px,3px)' }, { transform: 'translate(8px,-3px)' }, { transform: 'translate(-4px,0)' }, { transform: 'none' }], { duration: 260, easing: 'steps(5)' });
+    });
+    $('.v-renovar', vent).addEventListener('click', () => { vent.classList.add('renovada'); $('.v-vieja', vent).hidden = true; $('.v-nueva', vent).hidden = false; $('.v-nueva .boton', vent).focus({ preventScroll: true }); });
+  }
+
+  /* ---------- Ejemplos: las fotos se preparan antes de llegar, para que el cambio no dé tirones ---------- */
+  const galeria = $('.galeria');
+  if (galeria) new IntersectionObserver((e, io) => {
+    if (!e[0].isIntersecting) return; io.disconnect(); galeria.classList.add('cerca');
+    $$('img', galeria).forEach(i => { i.loading = 'eager'; i.decode().catch(() => {}); });
+  }, { rootMargin: '900px 0px' }).observe(galeria);
 
   /* ---------- Ejemplos: en pantallas táctiles el cambio se ve al llegar ---------- */
   if (matchMedia('(hover:none)').matches) {
@@ -367,7 +396,7 @@
     .from('.trio .cabeza', { y: -260, opacity: 0, duration: .8, ease: 'bounce.out', stagger: .12 }, .35);
   // La cigüeña: abre las alas, estira cuello y patas y cruza la sección. Al subir, vuelve al nido
   const bicho = $('.ciguena');
-  if (bicho) {
+  if (bicho && !$('.con-cuadro')) {
     const alas = gsap.timeline({ repeat: -1, yoyo: true, paused: true })
       .fromTo('.ala-cerca', { scaleY: 1 }, { scaleY: -.62, duration: .3, ease: 'sine.inOut' }, 0)
       .fromTo('.ala-lejos', { scaleY: .92 }, { scaleY: -.5, duration: .3, ease: 'sine.inOut' }, .03)

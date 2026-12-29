@@ -45,9 +45,10 @@
   const U = k => gl.getUniformLocation(prog, k), uA = U('a'), uO = U('o'), uE = U('e');
   gl.enable(gl.DEPTH_TEST);
 
-  let tiempo = 0, antes = 0, id = 0, visible = false, pausado = false;
+  let tiempo = 0, antes = 0, id = 0, visible = false, pausado = false, ancho = 0, alto = 0;
+  const medir = () => { const d = Math.min(devicePixelRatio || 1, 1.5); ancho = Math.round(lienzo.clientWidth * d); alto = Math.round(lienzo.clientHeight * d); };
   function pintar() {
-    const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(lienzo.clientWidth * d), h = Math.round(lienzo.clientHeight * d);
+    const w = ancho, h = alto;
     if (!w || !h) return;
     if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; }
     gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -67,7 +68,7 @@
     if (visible && !pausado && !quieto) { antes = performance.now(); id = requestAnimationFrame(bucle); } else pintar();
   };
   new IntersectionObserver(e => { visible = e[0].isIntersecting; aplicar(); }).observe(lienzo);
-  new ResizeObserver(() => { if (!id) pintar(); }).observe(lienzo);
+  new ResizeObserver(() => { medir(); if (!id) pintar(); }).observe(lienzo);
   document.addEventListener('rdm:pausa', e => { pausado = e.detail; aplicar(); });
   lienzo.addEventListener('webglcontextlost', () => { cancelAnimationFrame(id); lienzo.hidden = true; });
 })();

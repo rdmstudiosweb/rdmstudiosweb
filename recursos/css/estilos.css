@@ -104,6 +104,30 @@ main:focus{outline:none}
 .hero-texto{grid-area:texto;max-width:27rem}
 .botones{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;margin-top:1.9rem}
 .pausa{white-space:nowrap;display:block;margin:.2rem 0 0 auto;padding:.2rem 0;font-size:1rem;color:var(--gris);border:0;background:none;text-decoration:underline;text-underline-offset:.25em}
+/* Ventanas de aviso: ocupan el hueco entre el texto y el ordenador cuando lo hay */
+.ventanas{display:none}
+@media(min-width:1400px) and (min-height:791px) and (min-aspect-ratio:1/1){
+  .js .ventanas{grid-area:vent;display:block;position:relative;container-type:inline-size;align-self:center;justify-self:center;width:min(100%,max(37rem,29vw));aspect-ratio:1.38}
+  .js .piezas{--c:min(4.2vw,64px,calc((100svh - var(--cab) - var(--t)*2 - 25rem)/3))}
+  .hero-abajo{grid-template:"piezas vent pc" 1fr "texto vent pc" auto/minmax(0,24rem) minmax(0,1fr) auto}
+}
+.v{position:absolute;width:80%;font-size:clamp(.94rem,3.5cqw,1.5rem);line-height:1.35;background:#D6D2C6;border:2px solid;border-color:#fff #55524A #55524A #fff;box-shadow:0 0 0 1.5px var(--tinta)}
+.v-3{left:0;top:0;height:62%}.v-2{left:10%;top:14%;height:62%}.v-frente{right:.5%;top:28%}
+.v-barra{display:flex;align-items:center;justify-content:space-between;margin:3px;padding:.3em .3em .3em .6em;background:#6B6861;color:#fff;font:700 .92em/1.3 Tahoma,Verdana,sans-serif}.v-frente .v-barra{background:var(--azul)}
+.v-barra i{position:relative;width:1.35em;height:1.35em;background:#D6D2C6;border:2px solid;border-color:#fff #55524A #55524A #fff}
+.v-barra i::before,.v-barra i::after{content:"";position:absolute;left:15%;top:calc(50% - 1px);width:70%;height:2px;background:var(--tinta);rotate:45deg}.v-barra i::after{rotate:-45deg}
+.v-cuerpo{display:flex;align-items:center;gap:1em;min-height:7.2em;padding:.9em 1.1em .5em;font-family:Tahoma,Verdana,sans-serif}.v-cuerpo strong{display:block;text-wrap:balance;margin-bottom:.35em}
+.v-icono{flex:none;display:grid;place-items:center;width:2.3em;height:2.3em;border-radius:50%;background:var(--azul);color:#fff;font:900 1.25em/1 Outfit,sans-serif}
+.v-botones{display:flex;justify-content:center;gap:.8em;padding:.4em 1em 1.2em}
+.v-botones button{min-width:7.2em;min-height:2.4em;padding:.3em .8em;font-family:Tahoma,Verdana,sans-serif;background:#D6D2C6;border:2px solid;border-color:#fff #55524A #55524A #fff;box-shadow:0 0 0 1.5px var(--tinta)}
+.v-botones button:hover{background:#E6E3D9}.v-botones button:active{border-color:#55524A #fff #fff #55524A}.v-botones .v-renovar{font-weight:700}
+/* Al pulsar «Renovar», la ventana pasa a ser de las nuestras */
+.renovada :is(.v-3,.v-2){transition:opacity .25s,translate .45s var(--sale)}.renovada .v-3{opacity:0!important;translate:-30px -20px!important}.renovada .v-2{opacity:0!important;translate:-15px -10px!important}
+.renovada .v-frente{left:4%;right:4%;width:auto;top:16%;height:68%;border:0;border-radius:28px;box-shadow:none;background:var(--azul);color:var(--crema);animation:v-nueva .6s var(--sale)}
+@keyframes v-nueva{from{transform:scale(.86);border-radius:0}}
+.v-nueva{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;height:100%;padding:clamp(1.3rem,6cqw,2.2rem)}
+.v-nueva p{font-size:clamp(2.2rem,11.5cqw,4.2rem);font-weight:800;line-height:.95;letter-spacing:-.045em}.v-nueva .punto{width:.19em;height:.19em;margin-left:.06em;background:var(--crema)}
+.v-nueva .boton{font-size:1.12rem}.v-nueva :focus-visible{outline-color:var(--crema)}
 /* Titular: cada letra puede engordar por su cuenta */
 .pal{display:inline-block;white-space:nowrap}.let{display:inline-block}
 /* Piezas del logo que se recolocan como un puzle */
@@ -117,13 +141,14 @@ main:focus{outline:none}
 /* Glitch de letras */
 .gl{position:relative;white-space:nowrap}.gl-capa{position:absolute;left:0;bottom:.02em;visibility:hidden;font-weight:400;line-height:1;letter-spacing:0;isolation:isolate}
 .gl-va .gl-base{opacity:0}.gl-va .gl-capa{visibility:visible;animation:gl-salta .17s steps(2) infinite}
+/* Solo se animan mientras se ven: paradas no gastan nada */
+.gl-va .gl-capa::before{animation:gl-corte .24s steps(3) infinite}.gl-va .gl-capa::after{animation:gl-corte .19s steps(3) infinite reverse}
 .gl-capa::before,.gl-capa::after{content:attr(data-t);z-index:-1;position:absolute;left:0;top:0}
-.gl-capa::before{color:var(--gl1,var(--azul));transform:translate(-.05em,.015em);clip-path:inset(12% 0 58% 0);animation:gl-corte .24s steps(3) infinite}
-.gl-capa::after{color:var(--gl2,var(--azul-claro));transform:translate(.055em,-.015em);clip-path:inset(62% 0 10% 0);animation:gl-corte .19s steps(3) infinite reverse}
+.gl-capa::before{color:var(--gl1,var(--azul));transform:translate(-.05em,.015em);clip-path:inset(12% 0 58% 0)}
+.gl-capa::after{color:var(--gl2,var(--azul-claro));transform:translate(.055em,-.015em);clip-path:inset(62% 0 10% 0)}
 @keyframes gl-salta{50%{transform:translate(.03em,-.02em) skewX(-4deg)}}
 @keyframes gl-corte{33%{clip-path:inset(34% 0 38% 0)}66%{clip-path:inset(76% 0 4% 0)}100%{clip-path:inset(4% 0 80% 0)}}
 .cab .gl{display:inline-block}.cab .gl-capa{top:50%;bottom:auto;margin-top:-.52em;transform-origin:0 50%}.boton-cab .gl{--gl1:#A9AFFB;--gl2:#A9AFFB}
-.cab .gl{display:inline-block}.cab .gl-capa{transform-origin:0 50%}.boton-cab .gl{--gl1:#A9AFFB;--gl2:#A9AFFB}
 .gl-libre{overflow:visible}.proceso .gl{--gl1:#A9AFFB;--gl2:#5964FF}
 
 /* Declaración */
@@ -142,6 +167,7 @@ main:focus{outline:none}
 .trio{overflow:clip;overflow-clip-margin:40px}
 .cabeza,.ojos{transform-box:fill-box}
 .ojos{animation:parpadeo 5.4s infinite;transform-origin:center}.persona:nth-child(2) .ojos{animation-delay:1.1s}.persona:nth-child(3) .ojos{animation-delay:2.6s}
+@media(hover:hover){.js .trio:not(.viva) .ojos{animation-play-state:paused}}
 @keyframes parpadeo{0%,95%,100%{scale:1 1}97.5%{scale:1 .08}}
 .cabeza{transition:translate .5s var(--sale)}.persona:hover .cabeza{translate:0 -22px}
 
@@ -150,6 +176,9 @@ main:focus{outline:none}
 .alcala-cab .t2{max-width:11em}
 .alcala-cab p{grid-column:1;padding-bottom:clamp(4rem,8vw,8rem);max-width:36em;margin-top:1.8rem;color:#D8D5CD}
 .ciguena{grid-column:2;grid-row:1/3;align-self:end;width:100%;overflow:visible}
+/* En cada carga sale una de las dos: la cigüeña o el cuadro de Cervantes */
+.cuadro{display:none;grid-column:2;grid-row:1/3;align-self:end;width:112%;margin:-11rem -6% clamp(2rem,4vw,4rem);aspect-ratio:5/6}
+.con-cuadro .cuadro{display:block}.con-cuadro .ciguena{display:none}
 .alcala-cab>:not(.ciguena){position:relative;z-index:1}
 .ala{opacity:0}
 .alcala :focus-visible{outline-color:var(--crema)}
@@ -273,12 +302,14 @@ main:focus{outline:none}
 .proy h3{margin-top:.75rem;padding:0 .3rem;font-size:clamp(1.05rem,1.2vw,1.35rem);font-weight:700;letter-spacing:-.02em;line-height:1.15}
 .sector{padding:.2rem .3rem 0;font-size:1rem;line-height:1.3;color:var(--gris)}
 /* Se ve la web antigua; al pasar por encima, la nueva la cubre de izquierda a derecha */
-.mini{clip-path:inset(0 100% 0 0);transition:clip-path .2s ease-out}
-.marco::after{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;margin-left:-3px;background:var(--azul);opacity:0}
-.cambia .mini{clip-path:inset(0);transition:clip-path .7s .6s var(--sale)}.cambia .marco::after{left:calc(100% + 3px);opacity:1;transition:left .7s .6s var(--sale)}
+/* La cortina y la foto se mueven a la vez en sentidos contrarios: lo hace la gráfica, sin repintar */
+.velo{position:absolute;inset:0;overflow:hidden;transform:translateX(-100%);transition:transform .2s ease-out}.velo .mini{transform:translateX(100%);transition:transform .2s ease-out}
+.cerca :is(.velo,.mini){will-change:transform}
+.marco::after{content:"";position:absolute;inset:0;border-right:3px solid var(--azul);transform:translateX(-100%);opacity:0;pointer-events:none}
+.cambia :is(.velo,.mini){transform:none;transition:transform .7s .6s var(--sale)}.cambia .marco::after{transform:translateX(3px);opacity:1;transition:transform .7s .6s var(--sale)}
 .sin-raton{display:none}
-@media(hover:none){.con-raton{display:none}.sin-raton{display:inline}html:not(.js) .mini{clip-path:none}}
-@media(hover:hover){.proy:hover{background:#D0D3FA}.proy:hover .mini{clip-path:inset(0);transition:clip-path .5s var(--sale)}.proy:hover .marco::after{left:calc(100% + 3px);opacity:1;transition:left .5s var(--sale)}}
+@media(hover:none){.con-raton{display:none}.sin-raton{display:inline}html:not(.js) :is(.velo,.mini){transform:none}}
+@media(hover:hover){.proy:hover{background:#D0D3FA}.proy:hover :is(.velo,.mini){transform:none;transition:transform .5s var(--sale)}.proy:hover .marco::after{transform:translateX(3px);opacity:1;transition:transform .5s var(--sale)}}
 .siguiente{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;margin-top:.4rem;padding:1.1rem 1.5rem;border-radius:18px;border:2px solid var(--tinta);text-decoration:none;font-size:clamp(1.3rem,2vw,2.1rem);font-weight:300;line-height:1.1;letter-spacing:-.03em;overflow:hidden;isolation:isolate;transition:color .3s}
 .siguiente .punto{flex:none;width:.8em;height:.8em;transition:scale .9s var(--sale);position:relative;z-index:-1}
 @media(hover:hover){.siguiente:hover{color:var(--crema)}.siguiente:hover .punto{scale:130}}
@@ -360,7 +391,7 @@ main:focus{outline:none}
   .solo-movil{display:inline}
   .hero{--t:clamp(2.1rem,min(14.9vw,8svh),6.6rem)}.titular{line-height:.95}
   .hero-abajo{--s:min(56vw,calc(100svh - var(--cab) - var(--t)*3.8 - 22rem));gap:.9rem .8rem}.piezas{--c:min(28px,calc((100vw - var(--margen)*2 - var(--s) - 1rem)/6))}
-  .alcala{padding-top:5rem}.alcala-cab{display:block}.alcala-cab p{padding-bottom:0}.ciguena{width:230px;margin:1.5rem 0 0 auto}
+  .alcala{padding-top:5rem}.alcala-cab{display:block}.alcala-cab p{padding-bottom:0}.ciguena{width:230px;margin:1.5rem 0 0 auto}.cuadro{width:min(74vw,300px);margin:2.2rem auto 3rem}
   .galeria{grid-template-columns:repeat(2,minmax(0,1fr))}.proy{padding:7px 7px .8rem;border-radius:15px}
   .det ul{grid-template-columns:1fr}.contacto{align-content:start}.contacto-texto>p{display:none}.contacto .t2{font-size:clamp(1.75rem,8.4vw,2.6rem)}.formulario{gap:.75rem 1rem}.campo.tercio{grid-column:span 3}.campo.web{grid-column:1/-1}.chips{gap:.4rem}.chips span{padding:.55em .8em;font-size:.95rem}.campo small{font-size:.85rem}.enviar{flex-wrap:nowrap}.nota-datos{font-size:.92rem;line-height:1.3}
   .pie-fin nav{flex-direction:column}

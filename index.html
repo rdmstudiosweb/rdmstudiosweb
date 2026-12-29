@@ -84,6 +84,18 @@ document.documentElement.classList.add('js');
         <a class="enlace" href="#que-hacemos">Descubre qué hacemos</a>
       </div>
     </div>
+    <div class="ventanas" role="group" aria-label="Aviso de una web antigua">
+      <div class="v v-3" aria-hidden="true"><p class="v-barra">Libro de visitas<i></i></p></div>
+      <div class="v v-2" aria-hidden="true"><p class="v-barra">Mi página web<i></i></p></div>
+      <div class="v v-frente">
+        <div class="v-vieja">
+          <p class="v-barra">Aviso<i aria-hidden="true"></i></p>
+          <div class="v-cuerpo"><span class="v-icono" aria-hidden="true">!</span><p><strong class="v-dice" aria-live="polite">Esta web no se actualiza desde 2009.</strong>¿Quieres renovarla ahora?</p></div>
+          <p class="v-botones"><button class="v-renovar" type="button">Renovar</button><button class="v-luego" type="button">Más tarde</button></p>
+        </div>
+        <div class="v-nueva" hidden><p>Mucho mejor<i class="punto" aria-hidden="true"></i></p><a class="boton boton-claro" href="#contacto" data-necesidad="Quiero rediseñar mi web"><span>Hablemos de la tuya</span></a></div>
+      </div>
+    </div>
     <div class="hero-pc"><canvas class="ordenador" role="img" aria-label="Un ordenador antiguo, de los de pantalla de tubo, girando sobre un círculo azul. En su pantalla, una web de las de antes se convierte en una nueva."></canvas><button class="pausa" type="button" hidden>Pausar movimiento</button></div>
   </div>
 </section>
@@ -114,7 +126,7 @@ document.documentElement.classList.add('js');
     <h2 class="t2" id="t-alcala" data-titular>Somos de Alcalá. Tu negocio puede estar donde quiera.</h2>
     <p>Una tienda de barrio, un taller o una empresa con clientes por toda España: nos da igual dónde estés. Hablamos por teléfono, por videollamada o en persona si nos pilla a mano, siempre con nosotros tres.</p>
     <svg class="ciguena" viewBox="-40 0 440 470" aria-hidden="true">
-      <g class="nido"><path d="M104 412h200v18H104zM122 430h164v40H122z" fill="#0D1BEB"/><path d="M92 340c60 22 164 22 224 0l-26 74H118Z" fill="#FEFAF2"/><g stroke="#FEFAF2" stroke-width="6" stroke-linecap="round"><path d="M100 352 62 338M108 374 70 380M300 356l42-20M296 378l38 8M126 346l-30-22M280 348l26-26"/></g><g stroke="#090909" stroke-width="4" stroke-linecap="round"><path d="M112 366l74 38M150 358l84 40M206 358l70 32M140 402l62-46M196 404l72-50M250 402l46-34M122 384l34-22"/></g></g>
+      <g class="nido"><path d="M118 438h172v40H118z" fill="#0D1BEB"/><path d="M98 408h212v14H98zM108 422h192v16H108z" fill="#0D1BEB"/><path d="M108 422h192v5H108z" fill="#0913A8"/><path d="M186 478v-12a18 18 0 0 1 36 0v12z" fill="#090909"/><g fill="none" stroke-linecap="round"><path d="M158 346L97 327M264 347L328 337M124 371L52 375M256 386L310 383M134 354L80 322M283 386L342 386M133 351L82 342M281 352L332 316M156 350L104 314M280 366L332 336M121 376L64 376M303 380L361 379M143 347L76 315M275 362L344 344M148 379L89 381M294 376L351 378" stroke="#8A7A5D" stroke-width="4.5"/><path d="M121 364L69 354M293 381L363 382M138 346L72 332M285 353L348 327M156 391L86 390M302 370L368 374M105 368L54 365M254 387L315 387M132 363L70 350M269 385L322 384M129 353L64 329M266 369L320 371" stroke="#B5A584" stroke-width="4"/></g><path d="M82 340C130 330 278 330 326 340 324 374 300 404 262 412H146C108 404 84 374 82 340Z" fill="#54483A"/><ellipse cx="204" cy="341" rx="108" ry="9" fill="#2A241B"/></g>
       <g class="ave"><g class="ave-aire">
         <g class="ala ala-lejos"><path d="M-28 6C-32-50-12-110 30-150L80-96C72-50 66-20 62 16Z" fill="#C9CCEB"/><path d="M30-150C50-190 84-214 118-226 114-208 110-198 105-189 118-193 131-193 143-189 134-177 126-169 119-161 131-161 141-157 149-151 136-142 124-136 113-129 123-125 131-119 135-111 117-104 98-100 80-96Z" fill="#2A36F0"/></g>
         <path class="pata" d="M232 232L260 268L222 284" fill="none" stroke="#5964FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -127,7 +139,9 @@ document.documentElement.classList.add('js');
         <g class="plegada"><path d="M168 180C206 160 262 178 312 216 276 226 226 232 196 218 178 210 168 198 168 180Z" fill="#DEE0F6"/><path d="M214 222C254 216 296 210 366 238 326 246 262 248 214 222Z" fill="#2A36F0"/><path d="M226 208C262 204 296 206 334 222 296 232 254 232 226 208Z" fill="#5964FF"/></g>
         <g class="ala ala-cerca"><path d="M-28 6C-32-50-12-110 30-150L80-96C72-50 66-20 62 16 34 28-10 26-28 6Z" fill="#FEFAF2"/><path d="M80-96C74-54 68-20 62 16 80 8 92-2 98-12 94-16 92-18 90-20 98-28 104-38 106-48 101-50 98-51 95-52 101-64 104-78 104-90Z" fill="#5964FF"/><path d="M30-150C50-190 84-214 118-226 114-208 110-198 105-189 118-193 131-193 143-189 134-177 126-169 119-161 131-161 141-157 149-151 136-142 124-136 113-129 123-125 131-119 135-111 117-104 98-100 80-96Z" fill="#5964FF"/></g>
       </g></g>
+      <g class="nido" fill="none" stroke-linecap="round"><path d="M170 391Q202 396 234 386M150 408Q195 402 240 387M173 351Q210 353 248 342M107 370Q137 383 168 371M197 359Q238 375 280 378M171 364Q205 375 239 367M151 393Q189 395 226 389M212 402Q241 407 270 406M186 399Q218 407 249 397M144 398Q179 413 213 409M189 397Q227 410 265 406M234 368Q266 362 298 344M216 352Q254 358 292 343M73 349Q98 354 131 337M146 366Q191 386 235 391M199 391Q240 406 281 405M220 390Q253 401 285 392M85 359Q128 379 172 385M247 382Q284 390 314 382M150 398Q185 397 220 389M220 351Q266 354 312 342M76 350Q110 359 144 353M171 387Q204 387 237 377M195 379Q220 390 245 390M114 364Q145 382 177 378M111 359Q153 360 195 352M181 382Q213 398 245 396M178 383Q204 376 231 367M210 390Q242 398 273 391M215 386Q244 384 273 377M250 352Q286 361 323 344M212 389Q255 407 297 406M120 399Q164 412 209 405M217 346Q251 348 286 340M191 359Q227 369 264 373M249 358Q274 358 299 340M244 390Q276 389 308 378M88 380Q111 383 140 368M188 362Q218 369 248 370M80 353Q119 364 159 362M172 395Q208 392 244 380M104 376Q145 395 186 392M150 409Q176 408 202 400M243 362Q285 380 324 378M112 330Q155 350 199 357M162 393Q205 398 247 390" stroke="#75664D" stroke-width="6"/><path d="M211 388Q245 400 279 396M151 370Q185 384 218 390M259 356Q296 361 333 346M177 406Q198 403 220 393M232 369Q265 363 298 347M211 352Q241 366 270 368M168 397Q205 395 242 385M153 339Q181 347 209 352M130 377Q171 373 212 357M206 408Q243 397 280 379M96 330Q126 351 157 353M254 361Q295 378 324 376M133 350Q164 359 194 351M234 381Q258 380 283 368M224 408Q247 411 271 399M191 394Q230 394 269 373M267 372Q294 379 322 365M284 346Q312 359 334 346M215 372Q246 368 277 349M210 389Q237 393 264 377M134 370Q173 385 212 389M93 347Q116 371 140 368M255 389Q281 391 308 377M203 398Q241 409 280 405M159 383Q203 383 246 377M202 358Q242 367 282 360M73 330Q106 359 143 360M199 387Q225 397 252 398M237 380Q266 390 296 384M128 386Q165 392 203 389M210 363Q240 373 270 374M278 350Q300 354 322 336M155 347Q177 355 199 358M105 372Q131 392 157 390M135 349Q157 357 180 349M163 385Q189 388 216 373M178 390Q205 397 231 389M133 371Q157 386 181 381M200 371Q226 383 251 382M108 380Q143 400 179 406M161 362Q199 368 238 364M78 355Q109 360 140 351M163 406Q205 407 248 396M119 357Q152 377 184 380" stroke="#A39272" stroke-width="5"/><path d="M201 387Q229 401 256 405M140 345Q179 355 217 354M232 344Q271 351 310 343M141 364Q162 363 183 354M148 396Q170 395 193 384M237 390Q278 399 310 382M202 397Q242 394 283 375M164 387Q194 386 224 367M204 365Q232 379 260 382M229 353Q249 350 269 339M79 352Q105 371 133 366M78 346Q106 368 143 370M245 352Q266 360 286 355M252 382Q284 383 317 369M138 404Q173 405 208 393M132 391Q160 409 188 412M154 382Q193 395 232 397M204 343Q239 359 274 360M227 408Q258 411 289 392M251 363Q285 379 320 376M116 400Q147 407 178 401M183 408Q207 405 232 397M162 385Q200 397 239 391M150 372Q187 378 225 377M254 373Q287 368 319 349M187 401Q227 402 267 386M120 371Q145 371 171 364M118 370Q150 367 182 352M100 368Q131 371 162 357M231 384Q266 377 301 363M233 365Q267 373 301 359M225 385Q246 392 267 383M116 402Q154 397 193 379M77 349Q104 358 131 347" stroke="#CDBF9F" stroke-width="4.5"/><path d="M175 406Q196 407 217 396M176 380Q206 370 236 354M253 386Q274 388 294 376M218 397Q254 390 290 369M232 354Q257 369 282 367M197 402Q216 399 236 386M146 372Q166 388 186 388M233 373Q262 371 292 358M207 355Q238 360 269 348M166 355Q193 368 221 366M157 354Q190 366 223 369M165 401Q201 394 237 377M209 384Q229 395 250 391M126 398Q158 402 190 400M146 392Q184 402 222 393M100 374Q130 388 160 387M119 356Q152 358 185 352M118 375Q150 378 181 371M80 347Q112 361 144 359M259 380Q290 381 322 358" stroke="#E9DEC4" stroke-width="4"/><path d="M209 384Q227 386 244 375M234 378Q258 392 281 387M288 357Q307 369 326 351M175 362Q196 373 218 376" stroke="#A9AFFB" stroke-width="4"/><path d="M84 343Q140 356 214 353M128 351Q214 360 288 349M196 355Q268 356 324 343" stroke="#DCCFB0" stroke-width="5"/></g>
     </svg>
+    <canvas class="cuadro" role="img" aria-label="Retrato de Miguel de Cervantes en un marco barroco que gira."></canvas>
   </div>
 </section>
 
@@ -215,27 +229,27 @@ document.documentElement.classList.add('js');
   </div>
   <div class="galeria">
     <article class="proy">
-      <div class="marco"><img class="mini-antes" src="recursos/img/taller-mini-antes.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><img class="mini" src="recursos/img/taller-mini.webp" width="640" height="400" alt="Taller mecánico Biela: propuesta de web nueva" loading="lazy" decoding="async"></div>
+      <div class="marco"><img class="mini-antes" src="recursos/img/taller-mini-antes.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><span class="velo"><img class="mini" src="recursos/img/taller-mini.webp" width="640" height="400" alt="Taller mecánico Biela: propuesta de web nueva" loading="lazy" decoding="async"></span></div>
       <h3>Taller mecánico Biela</h3><p class="sector">Automoción</p>
     </article>
     <article class="proy">
-      <div class="marco"><img class="mini-antes" src="recursos/img/resto-mini-antes.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><img class="mini" src="recursos/img/resto-mini.webp" width="640" height="400" alt="Restaurante Casa Lumbre: propuesta de web nueva" loading="lazy" decoding="async"></div>
+      <div class="marco"><img class="mini-antes" src="recursos/img/resto-mini-antes.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><span class="velo"><img class="mini" src="recursos/img/resto-mini.webp" width="640" height="400" alt="Restaurante Casa Lumbre: propuesta de web nueva" loading="lazy" decoding="async"></span></div>
       <h3>Restaurante Casa Lumbre</h3><p class="sector">Hostelería</p>
     </article>
     <article class="proy">
-      <div class="marco"><img class="mini-antes" src="recursos/img/auto-mini-antes.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><img class="mini" src="recursos/img/auto-mini.webp" width="640" height="400" alt="Autoescuela Vía Libre: propuesta de web nueva" loading="lazy" decoding="async"></div>
+      <div class="marco"><img class="mini-antes" src="recursos/img/auto-mini-antes.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><span class="velo"><img class="mini" src="recursos/img/auto-mini.webp" width="640" height="400" alt="Autoescuela Vía Libre: propuesta de web nueva" loading="lazy" decoding="async"></span></div>
       <h3>Autoescuela Vía Libre</h3><p class="sector">Formación</p>
     </article>
     <article class="proy">
-      <div class="marco"><img class="mini-antes" src="recursos/img/clin-mini-antes.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><img class="mini" src="recursos/img/clin-mini.webp" width="640" height="400" alt="Clínica dental Muela: propuesta de web nueva" loading="lazy" decoding="async"></div>
+      <div class="marco"><img class="mini-antes" src="recursos/img/clin-mini-antes.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><span class="velo"><img class="mini" src="recursos/img/clin-mini.webp" width="640" height="400" alt="Clínica dental Muela: propuesta de web nueva" loading="lazy" decoding="async"></span></div>
       <h3>Clínica dental Muela</h3><p class="sector">Salud</p>
     </article>
     <article class="proy">
-      <div class="marco"><img class="mini-antes" src="recursos/img/pan-mini-antes.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><img class="mini" src="recursos/img/pan-mini.webp" width="640" height="400" alt="Panadería Pan de Abril: propuesta de web nueva" loading="lazy" decoding="async"></div>
+      <div class="marco"><img class="mini-antes" src="recursos/img/pan-mini-antes.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><span class="velo"><img class="mini" src="recursos/img/pan-mini.webp" width="640" height="400" alt="Panadería Pan de Abril: propuesta de web nueva" loading="lazy" decoding="async"></span></div>
       <h3>Panadería Pan de Abril</h3><p class="sector">Alimentación</p>
     </article>
     <article class="proy">
-      <div class="marco"><img class="mini-antes" src="recursos/img/flor-mini-antes.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><img class="mini" src="recursos/img/flor-mini.webp" width="640" height="400" alt="Floristería Tallo: propuesta de web nueva" loading="lazy" decoding="async"></div>
+      <div class="marco"><img class="mini-antes" src="recursos/img/flor-mini-antes.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><span class="velo"><img class="mini" src="recursos/img/flor-mini.webp" width="640" height="400" alt="Floristería Tallo: propuesta de web nueva" loading="lazy" decoding="async"></span></div>
       <h3>Floristería Tallo</h3><p class="sector">Comercio local</p>
     </article>
     <a class="siguiente" href="#contacto"><span>El siguiente puede ser el tuyo</span><i class="punto" aria-hidden="true"></i></a>
@@ -305,6 +319,7 @@ document.documentElement.classList.add('js');
 <script src="recursos/js/ScrollTrigger.min.js"></script>
 <script src="recursos/js/ordenador.js"></script>
 <script src="recursos/js/simbolos.js"></script>
+<script src="recursos/js/cuadro.js"></script>
 <script src="recursos/js/web.js"></script>
 </body>
 </html>
