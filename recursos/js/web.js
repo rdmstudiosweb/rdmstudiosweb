@@ -27,7 +27,7 @@
 
   /* ---------- Glitch: una palabra salta por letras de webs antiguas y vuelve a la suya ---------- */
   const GLITCH = ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'];
-  function prepararGlitch(el) {
+  function prepararGlitch(el, encajar) {
     if (document.fonts) GLITCH.forEach(g => document.fonts.load('40px ' + g, 'Tu web'));
     const texto = el.textContent.trim(), base = document.createElement('span'), capa = document.createElement('span');
     base.className = 'gl-base'; base.append(...el.childNodes);
@@ -41,7 +41,8 @@
       const paso = () => {
         if (i === orden.length) { el.classList.remove('gl-va'); ocupado = false; return; }
         capa.style.fontFamily = orden[i++]; capa.style.fontSize = cuerpo + 'px';
-        capa.style.fontSize = Math.min(cuerpo * .92, cuerpo * ancho / capa.offsetWidth) + 'px';
+        if (encajar) capa.style.scale = Math.min(1.15, ancho / capa.offsetWidth) + ' 1'; // en textos pequeños se estrecha, no se encoge
+        else capa.style.fontSize = Math.min(cuerpo * .92, cuerpo * ancho / capa.offsetWidth) + 'px';
         gsap.delayedCall(.085, paso);
       };
       paso();
@@ -151,6 +152,15 @@
       barajar(svg, Array.from({ length: 6 }, (_, i) => TIPOS[(inicio + i) % TIPOS.length]), () => 75, () => { setTimeout(() => { libre = true; }, 400); });
     });
   }
+
+  // Los enlaces del menú cambian de letra al pasar por encima o al llegar con el teclado
+  if (conGsap) $$('.cab-nav a, .boton-cab').forEach(a => {
+    let texto = $('span', a);
+    if (!texto) { texto = document.createElement('span'); texto.append(...a.childNodes); a.append(texto); }
+    const fallar = prepararGlitch(texto, true);
+    a.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') fallar(); });
+    a.addEventListener('focus', () => { if (a.matches(':focus-visible')) fallar(); });
+  });
 
   /* ---------- Cabecera y menú ---------- */
   const cab = $('.cab'), menu = $('.menu'), hamb = $('.hamb');
