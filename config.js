@@ -13,8 +13,5 @@ window.RDM_CONFIG = {
     destino: '',
     // Campos que pida el servicio. Ejemplo para Web3Forms: { access_key: 'la-clave' }
     camposExtra: {}
-  },
-
-  // Titular de la web, para la página de privacidad y aviso legal.
-  titular: { nombre: '', nif: '', direccion: '' }
+  }
 };

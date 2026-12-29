@@ -25,34 +25,42 @@
     return () => { cancelAnimationFrame(id); svg.innerHTML = logoReal; };
   }
 
-  const comparadorHero = $('.hero .comparador');
+  /* ---------- Glitch: una palabra salta por letras de webs antiguas y vuelve a la suya ---------- */
+  const GLITCH = ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'];
+  function prepararGlitch(el) {
+    if (document.fonts) GLITCH.forEach(g => document.fonts.load('40px ' + g, 'Tu web'));
+    const texto = el.textContent.trim(), base = document.createElement('span'), capa = document.createElement('span');
+    base.className = 'gl-base'; base.append(...el.childNodes);
+    capa.className = 'gl-capa'; capa.setAttribute('aria-hidden', 'true'); capa.dataset.t = texto; capa.textContent = texto;
+    el.classList.add('gl'); el.append(base, capa);
+    let ocupado = false;
+    return () => {
+      if (ocupado) return; ocupado = true;
+      const ancho = base.offsetWidth, cuerpo = parseFloat(getComputedStyle(el).fontSize), orden = gsap.utils.shuffle([...GLITCH]);
+      let i = 0; el.classList.add('gl-va');
+      const paso = () => {
+        if (i === orden.length) { el.classList.remove('gl-va'); ocupado = false; return; }
+        capa.style.fontFamily = orden[i++]; capa.style.fontSize = cuerpo + 'px';
+        capa.style.fontSize = Math.min(cuerpo * .92, cuerpo * ancho / capa.offsetWidth) + 'px';
+        gsap.delayedCall(.085, paso);
+      };
+      paso();
+    };
+  }
+
   function entradaHero(punto) {
     const tl = gsap.timeline({ onComplete: () => ScrollTrigger.refresh() });
     tl.from('.titular .sube', { yPercent: 105, duration: .95, ease: 'expo.out', stagger: .09 }, 0)
-      .from('.piezas i', { scale: 0, duration: .7, ease: 'back.out(1.8)', stagger: .05 }, .6)
-      .from('.hero-texto > *', { y: 26, opacity: 0, duration: .8, ease: 'power3.out', stagger: .08 }, .3)
-      .from('.escena .ventana', { y: 110, opacity: 0, duration: 1.1, ease: 'expo.out' }, .22)
-      .from('.pie-escena', { opacity: 0, duration: .6 }, 1);
+      .from('.piezas i', { scale: 0, duration: .7, ease: 'back.out(1.8)', stagger: { each: .04, from: 'random' } }, .45)
+      .from('.hero-texto > *', { y: 26, opacity: 0, duration: .8, ease: 'power3.out', stagger: .08 }, .3);
     if (!punto) tl.from('.titular .punto', { scale: 0, duration: .6, ease: 'back.out(3)' }, .75);
-    // La web antigua se borra sola una vez; después manda quien visita
-    const d = { v: 100 }, rango = $('input', comparadorHero);
-    let suelto = false;
-    const mover = () => { if (!suelto) { rango.value = d.v; comparadorHero.style.setProperty('--x', d.v + '%'); } };
-    ['pointerdown', 'keydown'].forEach(t => rango.addEventListener(t, () => { suelto = true; }, { once: true }));
-    comparadorHero.style.setProperty('--x', '100%');
-    tl.to(d, { v: +comparadorHero.dataset.inicio, duration: 1.5, ease: 'power3.inOut', onUpdate: mover }, .95)
-      .from('.hero-tel', { yPercent: 40, opacity: 0, rotate: 8, duration: .9, ease: 'back.out(1.5)' }, 1.75)
-      .add(() => portadaViva(d, mover), 2.7);
+    tl.add(portadaViva, 1.6);
   }
 
   /* ---------- Movimiento de la portada una vez cargada ---------- */
-  function portadaViva(d, mover) {
+  function portadaViva() {
     const vivas = [], linea = $('.titular .fina .sube');
-    // 1. La comparación va y viene sola hasta que alguien la toca
-    vivas.push(gsap.to(d, { v: 72, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1, repeatDelay: .9, onUpdate: mover }));
-    // 2. El teléfono flota
-    vivas.push(gsap.to('.hero-tel', { yPercent: -5, rotate: -1.5, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
-    // 3. Una onda recorre «Tu web, todavía no»: de letra fina a gruesa, como el logo
+    // 1. «Tu web» falla y salta por letras antiguas; luego una onda la lleva de fina a gruesa, como el logo
     const letras = [];
     [...linea.childNodes].filter(n => n.nodeType === 3).forEach(n => {
       const trozo = document.createDocumentFragment(), voz = document.createElement('span');
@@ -65,21 +73,25 @@
       });
       n.replaceWith(trozo);
     });
-    const onda = gsap.timeline({ repeat: -1, repeatDelay: 1.6 });
-    onda.to(letras, { keyframes: [{ fontWeight: 900, duration: .45, ease: 'sine.out' }, { fontWeight: 300, duration: .7, ease: 'sine.inOut' }], stagger: .075 })
+    const vieja = document.createElement('span'), primeras = $$('.pal', linea).slice(0, 2);
+    vieja.className = 'pal'; vieja.setAttribute('aria-hidden', 'true');
+    primeras[0].before(vieja); vieja.append(primeras[0], ' ', primeras[1]);
+    const fallar = prepararGlitch(vieja);
+    const onda = gsap.timeline({ repeat: -1, repeatDelay: 1.4 });
+    onda.add(fallar, .3).to(letras, { keyframes: [{ fontWeight: 900, duration: .45, ease: 'sine.out' }, { fontWeight: 300, duration: .7, ease: 'sine.inOut' }], stagger: .075 }, 1.5)
       .to('.titular .punto', { keyframes: [{ y: '-.55em', duration: .28, ease: 'power2.out' }, { y: 0, duration: .5, ease: 'bounce.out' }] }, '-=.75');
     vivas.push(onda);
-    // 4. Las piezas del logo se deslizan a los huecos libres
+    // 2. Las piezas del logo se deslizan a los huecos libres
     const piezas = $$('.piezas i');
     if (piezas.length && piezas[0].offsetParent) {
       const pos = piezas.map((_, i) => i), giro = piezas.map(() => 0); let ultima = -1;
-      vivas.push(gsap.timeline({ repeat: -1 }).to({}, { duration: .72, onComplete() {
-        const libres = [...Array(10).keys()].filter(c => !pos.includes(c)), ops = [];
-        libres.forEach(l => pos.forEach((c, i) => { if (i !== ultima && ((Math.floor(l / 5) === Math.floor(c / 5) && Math.abs(l - c) === 1) || Math.abs(l - c) === 5)) ops.push([i, l]); }));
+      vivas.push(gsap.timeline({ repeat: -1 }).to({}, { duration: .5, onComplete() {
+        const libres = [...Array(18).keys()].filter(c => !pos.includes(c)), ops = [];
+        libres.forEach(l => pos.forEach((c, i) => { if (i !== ultima && ((Math.floor(l / 6) === Math.floor(c / 6) && Math.abs(l - c) === 1) || Math.abs(l - c) === 6)) ops.push([i, l]); }));
         if (!ops.length) { ultima = -1; return; }
         const [i, l] = ops[Math.floor(Math.random() * ops.length)];
         pos[i] = l; ultima = i; giro[i] += 90;
-        gsap.to(piezas[i], { xPercent: (l % 5 - i % 5) * 100, yPercent: (Math.floor(l / 5) - Math.floor(i / 5)) * 100, rotate: giro[i], duration: .62, ease: 'power3.inOut' });
+        gsap.to(piezas[i], { xPercent: (l % 6 - i % 6) * 100, yPercent: (Math.floor(l / 6) - Math.floor(i / 6)) * 100, rotate: giro[i], duration: .46, ease: 'power3.inOut' });
       } }));
     }
     // Se para fuera de la pantalla o con el botón
@@ -160,12 +172,6 @@
     apartados.forEach(s => io.observe(s));
   }
 
-  /* ---------- Comparador antes y después ---------- */
-  $$('.comparador').forEach(c => {
-    const r = $('input', c), poner = () => { c.style.setProperty('--x', r.value + '%'); r.setAttribute('aria-valuetext', `${r.value} % de la web antigua a la vista`); };
-    r.addEventListener('input', poner); poner();
-  });
-
   /* ---------- Servicios ---------- */
   const servicios = $$('.serv');
   servicios.forEach(s => $('h3 button', s).addEventListener('click', () => {
@@ -177,11 +183,15 @@
   /* ---------- Proceso ---------- */
   const lienzo = $('.lienzo'), pasos = $$('.pasos li');
   if (lienzo) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return;
-      lienzo.dataset.paso = pasos.indexOf(e.target) + 1;
-      pasos.forEach(p => p.classList.toggle('activo', p === e.target));
-    }), { rootMargin: matchMedia('(max-width:999px)').matches ? '-70% 0px -29% 0px' : '-52% 0px -47% 0px' });
+    // Cuenta los pasos que ya han cruzado la línea, así no se salta ninguno aunque se baje de golpe
+    const vistos = new Set();
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => vistos[e.isIntersecting ? 'add' : 'delete'](e.target));
+      const n = Math.max(1, vistos.size);
+      lienzo.dataset.paso = n;
+      $('.proceso').classList.toggle('aceptado', n === pasos.length);
+      pasos.forEach((p, i) => p.classList.toggle('activo', i === n - 1));
+    }, { rootMargin: matchMedia('(max-width:999px)').matches ? '99999px 0px -29% 0px' : '99999px 0px -47% 0px' });
     pasos.forEach(p => io.observe(p));
   }
 
@@ -203,57 +213,10 @@
     }, { passive: true });
   }
 
-  /* ---------- Vista ampliada de proyectos ---------- */
-  const visor = $('#visor');
-  if (visor) {
-    const fichas = $$('.proy'); let actual = 0, origen = null;
-    const modo = m => {
-      $$('[data-modo]', visor).forEach(b => b.setAttribute('aria-pressed', b.dataset.modo === m));
-      $$('.v-panel', visor).forEach(p => { p.hidden = !p.classList.contains('v-' + m); });
-    };
-    const imagen = (sel, src, alt, w, h) => { const i = $(sel, visor); i.src = src; i.alt = alt; if (w) { i.width = w; i.height = h; } };
-    const cargar = n => {
-      actual = (n + fichas.length) % fichas.length;
-      const f = fichas[actual], k = f.dataset.clave, base = 'recursos/img/' + k, nombre = $('h3', f).textContent.trim();
-            imagen('.v-ordenador img', base + '-larga.webp', `${nombre}: página de inicio completa en ordenador`);
-      imagen('.v-movil img', base + '-movil.webp', `${nombre}: página de inicio completa en móvil`);
-      imagen('.v-despues', base + '-larga.webp', `${nombre}: web nueva`, 1200, 750);
-      imagen('.v-antes', base + '-antes.webp', `${nombre}: web antigua inventada`, 1200, 750);
-      $('#v-titulo').textContent = nombre;
-      $('.v-desc', visor).textContent = $('.proy-desc', f).textContent;
-      $('.v-sector', visor).textContent = f.dataset.sector;
-      $('.v-cambia', visor).textContent = f.dataset.cambia;
-      $('.visor-vista', visor).style.setProperty('--fondo', f.style.getPropertyValue('--fondo'));
-      $$('.v-scroll', visor).forEach(s => { s.scrollTop = 0; });
-      const r = $('.comparador input', visor); r.value = 50; r.dispatchEvent(new Event('input'));
-    };
-    const transicion = (desde, hasta, cambio) => {
-      if (quieto || !document.startViewTransition) { cambio(); return Promise.resolve(); }
-      desde.style.viewTransitionName = 'proyecto';
-      const v = document.startViewTransition(() => { desde.style.viewTransitionName = ''; cambio(); hasta.style.viewTransitionName = 'proyecto'; });
-      return v.finished.catch(() => {}).then(() => { hasta.style.viewTransitionName = ''; });
-    };
-    const vista = $('.visor-vista', visor);
-    const cerrar = () => {
-      if (!visor.open) return;
-      const m = $('.marco', fichas[actual]), b = m.getBoundingClientRect(), seVe = b.bottom > 0 && b.top < innerHeight;
-      const fin = () => { visor.close(); raiz.style.overflow = ''; };
-      if (seVe) transicion(vista, m, fin); else fin();
-      if (origen) origen.focus({ preventScroll: true });
-    };
-    fichas.forEach((f, i) => $('h3 button', f).addEventListener('click', e => {
-      origen = e.currentTarget; cargar(i); modo('ordenador');
-      const g = $('.v-ordenador img', visor);
-      (g.decode ? g.decode().catch(() => {}) : Promise.resolve()).then(() => transicion($('.marco', f), vista, () => { raiz.style.overflow = 'hidden'; visor.showModal(); $('[data-modo]', visor).focus({ preventScroll: true }); }));
-    }));
-    $$('[data-modo]', visor).forEach(b => b.addEventListener('click', () => modo(b.dataset.modo)));
-    $$('[data-ir]', visor).forEach(b => b.addEventListener('click', () => {
-      cargar(actual + +b.dataset.ir); origen = $('h3 button', fichas[actual]);
-      if (!quieto) vista.animate([{ opacity: 0, transform: `translateX(${+b.dataset.ir * 40}px)` }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' });
-    }));
-    $('.visor-x', visor).addEventListener('click', cerrar);
-    $('a[data-cerrar]', visor).addEventListener('click', () => { origen = null; visor.close(); raiz.style.overflow = ''; });
-    visor.addEventListener('cancel', e => { e.preventDefault(); cerrar(); });
+  /* ---------- Ejemplos: en pantallas táctiles el cambio se ve al llegar ---------- */
+  if (!quieto && matchMedia('(hover:none)').matches) {
+    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('cambia', e.isIntersecting)), { threshold: .8 });
+    $$('.proy').forEach(p => io.observe(p));
   }
 
   /* ---------- Datos de contacto ---------- */
@@ -263,7 +226,6 @@
   $$('[data-dato]').forEach(e => {
     const d = e.dataset.dato; let a;
     if (d === 'correo' && correo) a = enlace('mailto:' + correo, correo);
-    if (['nombre', 'nif', 'direccion'].includes(d) && C.titular && C.titular[d]) a = document.createTextNode(C.titular[d]);
     if (a) e.replaceChildren(a);
     else { const s = document.createElement('span'); s.className = 'pendiente'; s.textContent = e.textContent; e.replaceChildren(s); }
   });
@@ -287,12 +249,11 @@
       correo: v => !v ? 'Escribe un correo para poder responderte.' : correoOk.test(v) ? '' : 'Revisa el correo. Debe tener esta forma: nombre@ejemplo.es',
       telefono: v => !v || (/^[+\d\s().-]+$/.test(v) && v.replace(/\D/g, '').length >= 9) ? '' : 'Revisa el teléfono: faltan cifras o hay algún carácter que sobra.',
       web: v => !v || /^(https?:\/\/)?[^\s/.]+(\.[^\s/.]+)+(\/\S*)?$/i.test(v) ? '' : 'Revisa la dirección. Por ejemplo: www.tunegocio.es',
-      mensaje: v => v.length >= 10 ? '' : 'Cuéntanos un poco más, con una frase nos vale.',
-      privacidad: () => form.elements.privacidad.checked ? '' : 'Marca la casilla para que podamos leer tu mensaje.'
+      mensaje: v => v.length >= 10 ? '' : 'Cuéntanos un poco más, con una frase nos vale.'
     };
-    const valor = n => n === 'necesidad' || n === 'privacidad' ? '' : form.elements[n].value.trim();
+    const valor = n => n === 'necesidad' ? '' : form.elements[n].value.trim();
     const validar = n => error(n, reglas[n](valor(n)));
-    form.addEventListener('focusout', e => { const n = e.target.name; if (reglas[n] && n !== 'necesidad' && n !== 'privacidad' && valor(n)) validar(n); });
+    form.addEventListener('focusout', e => { const n = e.target.name; if (reglas[n] && n !== 'necesidad' && valor(n)) validar(n); });
     form.addEventListener('input', e => { const n = e.target.name; if (reglas[n] && $('#e-' + n).textContent) validar(n); });
 
     const datos = () => ({ 'Qué necesita': ($('[name=necesidad]:checked', form) || {}).value || '', Nombre: valor('nombre'), Negocio: valor('negocio'), Correo: valor('correo'), 'Teléfono': valor('telefono'), 'Web actual': valor('web'), Mensaje: valor('mensaje') });
@@ -338,7 +299,7 @@
       const cuerpo = new FormData();
       Object.entries(datos()).forEach(([k, v]) => { if (v) cuerpo.append(k, v); });
       // «email» es el nombre que usan los servicios de formularios para poder responder
-      cuerpo.append('email', valor('correo')); cuerpo.append('Privacidad', 'Aceptada');
+      cuerpo.append('email', valor('correo'));
       if (form.elements.apellido2.value) cuerpo.append('_gotcha', form.elements.apellido2.value);
       Object.entries((C.formulario || {}).camposExtra || {}).forEach(([k, v]) => cuerpo.append(k, v));
       enviando = true; boton.setAttribute('aria-disabled', 'true'); textoBoton.textContent = 'Enviando…';
@@ -364,18 +325,50 @@
     return ws.map((w, i) => { const s = document.createElement('span'); if (clase) { s.className = clase; const d = document.createElement('span'); d.textContent = w; s.append(d); } else s.textContent = w; el.append(s, i < ws.length - 1 ? ' ' : ''); return clase ? s.firstChild : s; });
   };
   $$('[data-titular]').forEach(t => gsap.from(partir(t, 'palabra'), { yPercent: 115, duration: .9, ease: 'expo.out', stagger: .035, scrollTrigger: { trigger: t, start: 'top 86%' } }));
-  $$('[data-tinta]').forEach(t => gsap.fromTo(partir(t), { opacity: .16 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: t, start: 'top 92%', end: 'top 64%', scrub: .2 } }));
+  $$('[data-tinta]').forEach(t => gsap.fromTo(partir(t), { opacity: .16 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: t, start: t.matches('.cierre') ? 'top 96%' : 'top 92%', end: t.matches('.cierre') ? 'top 78%' : 'top 64%', scrub: .2 } }));
+
+  // RDM: las tres iniciales se despliegan en Renovar, Diseñar y Modernizar
+  gsap.timeline({ scrollTrigger: { trigger: '.siglas', start: 'top 82%' } })
+    .from('.siglas span', { scale: .6, opacity: 0, transformOrigin: '0 80%', duration: .5, ease: 'back.out(2)', stagger: .1 })
+    .fromTo('.siglas i', { clipPath: 'inset(-20% 100% -20% 0)', x: '-.25em' }, { clipPath: 'inset(-20% -5% -20% -5%)', x: 0, duration: .8, ease: 'expo.out', stagger: .14 }, .45);
+
+  // «olvidada» falla al llegar y de vez en cuando mientras se ve
+  const olvidada = $$('#t-proceso .palabra > span').find(p => p.textContent === 'olvidada');
+  if (olvidada) {
+    const fallar = prepararGlitch(olvidada), bucle = gsap.timeline({ repeat: -1, repeatDelay: 2.6, paused: true }).add(fallar, .9);
+    olvidada.parentElement.classList.add('gl-libre');
+    new IntersectionObserver(e => bucle.paused(!e[0].isIntersecting), { threshold: 1 }).observe($('#t-proceso'));
+  }
 
   // Las tres personas suben desde el suelo y luego les llega la cabeza
   gsap.timeline({ scrollTrigger: { trigger: '.trio', start: 'top 78%' } })
     .from('.trio .cuerpo', { y: 480, duration: 1, ease: 'expo.out', stagger: .1 })
     .from('.trio .cabeza', { y: -260, opacity: 0, duration: .8, ease: 'bounce.out', stagger: .12 }, .35);
-  gsap.from('.ciguena', { x: 260, y: -160, rotate: 18, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.alcala-cab', start: 'top 60%' } });
+  // La cigüeña: abre las alas, estira cuello y patas y cruza la sección. Al subir, vuelve al nido
+  const bicho = $('.ciguena');
+  if (bicho) {
+    const alas = gsap.timeline({ repeat: -1, yoyo: true, paused: true })
+      .fromTo('.ala-cerca', { scaleY: 1 }, { scaleY: -.62, duration: .3, ease: 'sine.inOut' }, 0)
+      .fromTo('.ala-lejos', { scaleY: .92 }, { scaleY: -.5, duration: .3, ease: 'sine.inOut' }, .03)
+      .fromTo('.ave-aire', { y: 9 }, { y: -9, duration: .3, ease: 'sine.inOut' }, 0);
+    gsap.set('.ala', { x: 186, y: 184, svgOrigin: '0 0' });
+    gsap.set('.ala', { opacity: 0 });
+    const lejos = () => { const s = $('.alcala').getBoundingClientRect(), b = bicho.getBoundingClientRect(), u = 440 / b.width; return { x: -(b.right - s.left) * u * 1.02, y: (150 - b.top + s.top) * u - 200 }; };
+    gsap.timeline({ scrollTrigger: { trigger: '.alcala', start: 'bottom bottom', end: () => '+=' + innerHeight * .6, pin: true, refreshPriority: 1, scrub: .5, invalidateOnRefresh: true, onUpdate(t) { alas.paused(t.progress < .04 || t.progress > .985); }, onLeave: () => alas.pause(), onLeaveBack: () => alas.pause() } })
+      .to('.ave', { y: 12, duration: .07, ease: 'power1.out' }, 0)
+      .to('.ala', { opacity: 1, duration: .02 }, .06).to('.plegada', { opacity: 0, duration: .02 }, .07)
+      .to('.cuello', { attr: { d: 'M154 194C128 188 104 180 74 172' }, duration: .16, ease: 'power1.inOut' }, .07)
+      .to('.pico', { attr: { d: 'M64 158L-34 174L64 184Z' }, duration: .16, ease: 'power1.inOut' }, .07)
+      .to('.testa', { x: -66, y: 92, duration: .16, ease: 'power1.inOut' }, .07)
+      .to('.pata', { attr: { d: 'M246 226L304 238L366 244' }, duration: .18 }, .1)
+      .to('.pata-2', { attr: { d: 'M236 232L296 246L358 254' }, duration: .18 }, .1)
+      .to('.ave', { y: () => innerWidth < 700 ? -34 : lejos().y, duration: .42, ease: 'power2.out' }, .1)
+      .to('.ave', { x: () => lejos().x, duration: .85, ease: 'power2.in' }, .1)
+      .to('.ave', { rotate: 9, duration: .3, transformOrigin: '50% 50%' }, .12).to('.ave', { rotate: 2, scale: () => innerWidth < 700 ? .8 : .5, duration: .4 }, .2);
+  }
   gsap.from('.serv', { y: 90, duration: .9, ease: 'expo.out', stagger: .08, clearProps: 'transform', scrollTrigger: { trigger: '.servicios', start: 'top 88%' } });
   gsap.to('.via i', { top: '100%', ease: 'none', scrollTrigger: { trigger: '.pasos', start: 'top 52%', end: 'bottom 60%', scrub: .3 } });
 
-  // Profundidad en la portada y en las fichas
-  gsap.to('.hero-tel', { y: -46, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .5 } });
   gsap.from('.proy', { y: 60, opacity: 0, duration: .7, ease: 'power3.out', stagger: .06, clearProps: 'all', scrollTrigger: { trigger: '.galeria', start: 'top 90%' } });
 
   // Cierre: las letras del logo suben y el punto cae

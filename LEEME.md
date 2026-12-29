@@ -8,12 +8,9 @@ Todo está en `config.js`:
 
 | Dato | Para qué sirve |
 | --- | --- |
-| `correo` | Aparece en Contacto y en la página de privacidad |
+| `correo` | Aparece en Contacto y recibe los mensajes |
 | `formulario.destino` | Dirección que recibe los mensajes. Sin ella, el formulario abre el correo del visitante con el mensaje escrito |
 | `formulario.camposExtra` | Claves que pida el servicio de formularios |
-| `titular` | Nombre, NIF y dirección para el aviso legal |
-
-Si algún día conectáis un servicio de formularios, contadlo en `privacidad.html`, en «Quién más los ve». Conviene que un profesional revise ese texto.
 
 ## Publicarla
 Subid todo menos `fuentes/`, `brand/`, `LEEME.md` y la carpeta oculta `.git`. Las direcciones de `index.html`, `robots.txt` y `sitemap.xml` ya apuntan a `https://rdm.studio/`.
@@ -21,12 +18,13 @@ Subid todo menos `fuentes/`, `brand/`, `LEEME.md` y la carpeta oculta `.git`. La
 ## Carpetas
 - `brand/`: logo original y versiones vectoriales (`logo.svg` y `logo-claro.svg`).
 - `recursos/`: estilos, comportamiento, letra e imágenes de la web.
-- `fuentes/conceptos/`: las seis webs inventadas de la galería y sus versiones antiguas, en HTML editable.
+- `fuentes/conceptos/`: las seis webs inventadas de los ejemplos y sus versiones antiguas, en HTML editable.
 
 ## Proyectos
-Los seis negocios son inventados y cada uno lleva la etiqueta «Propuesta conceptual». No hay ningún negocio real.
+Los seis negocios son inventados y la web lo dice. No hay ningún negocio real.
 
 ## Licencias
 - Outfit, Bricolage Grotesque, Archivo y Young Serif: SIL Open Font License.
+- Letras del efecto glitch (`recursos/letras/glitch-*`, recortadas a las palabras que usan): Press Start 2P, Pacifico, Courier Prime, UnifrakturCook, Playfair Display, Rubik Mono One y Caveat. Todas con SIL Open Font License. Si cambiáis esas palabras, hay que volver a generarlas.
 - GSAP: licencia estándar gratuita de GreenSock.
 - Las letras de la animación de inicio son dibujos vectoriales hechos con tipografías de licencia libre.
