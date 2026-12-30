@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /fuentes/
 
-Sitemap: https://rdm.studio/sitemap.xml
+Sitemap: https://rdmstudios.es/sitemap.xml
